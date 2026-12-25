@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sứ giả ngoại giao | Việt Nam 1945–nay</title>
+<style>
+:root {
+  --navy:#101d35;
+  --blue:#19365b;
+  --gold:#e8b95e;
+  --cream:#f5f2eb;
+  --white:#ffffff;
+  --muted:#aab6c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+header{
+  background:rgba(16,29,53,.97);
+  color:white;
+  padding:17px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 20px #0002;
+}
+.logo{font-weight:800;font-size:19px;color:var(--gold)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{
+  background:linear-gradient(120deg,#101d35,#193d63 70%,#315878);
+  color:white;
+  padding:85px 8%;
+  min-height:470px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"✦";
+  position:absolute;
+  right:9%;
+  top:15%;
+  font-size:220px;
+  color:#e8b95e18;
+}
+.hero-content{max-width:720px;position:relative;z-index:1}
+.tag{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.1;margin:22px 0}
+.hero p{font-size:17px;line-height:1.8;color:#d4deea;max-width:650px}
+.btn{
+  display:inline-block;
+  padding:14px 23px;
+  border-radius:7px;
+  background:var(--gold);
+  color:#17243a;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+  margin-top:25px;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+section{padding:70px 8%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title span{color:#b17e2c;font-size:12px;letter-spacing:3px;font-weight:bold}
+.section-title h2{font-size:32px;margin:12px 0}
+.section-title p{color:#69768a;line-height:1.7}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin-top:-35px;
+  position:relative;
+  z-index:2;
+  padding:0 8%;
+}
+.stat{
+  background:white;
+  padding:23px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 8px 25px #14233a12;
+}
+.stat strong{display:block;font-size:27px;color:#b17e2c}
+.stat p{font-size:13px;color:#69768a;margin-top:7px}
+.dark{background:var(--navy);color:white}
+.dark .section-title p{color:var(--muted)}
+.timeline{
+  max-width:850px;
+  margin:auto;
+  border-left:2px solid var(--gold);
+  padding-left:30px;
+}
+.event{
+  position:relative;
+  background:#1b2d49;
+  padding:22px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+.event:before{
+  content:"";
+  position:absolute;
+  left:-38px;
+  top:25px;
+  width:14px;height:14px;
+  background:var(--gold);
+  border-radius:50%;
+}
+.event .year{color:var(--gold);font-weight:bold;font-size:21px}
+.event h3{margin:9px 0}
+.event p{color:#bdc9d9;line-height:1.7;font-size:14px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:13px;
+  border:1px solid #e8e3d8;
+  transition:.25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #17243a15}
+.card .symbol{font-size:35px}
+.card h3{margin:15px 0 9px}
+.card p{font-size:14px;line-height:1.7;color:#657188}
+.quiz-wrap{
+  max-width:760px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  color:var(--navy);
+}
+.quiz-top{display:flex;justify-content:space-between;color:#9a762e;font-weight:bold;font-size:13px}
+#question{font-size:21px;line-height:1.5;margin:25px 0}
+.answers{display:grid;gap:12px}
+.answer{
+  padding:15px;
+  text-align:left;
+  background:#f4f5f7;
+  border:1px solid #dce1e9;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+}
+.answer:hover{border-color:#b17e2c;background:#fff9eb}
+.answer.correct{background:#e2f4e7;border-color:#329452}
+.answer.wrong{background:#fae7e7;border-color:#c54b4b}
+#feedback{margin-top:18px;line-height:1.6;font-size:14px}
+#next{display:none}
+#score{color:var(--gold);font-weight:bold}
+footer{
+  background:#0b1425;
+  color:#aebbd0;
+  text-align:center;
+  padding:30px 8%;
+  font-size:13px;
+  line-height:1.8;
+}
+footer strong{color:var(--gold)}
+@media(max-width:650px){
+  header{align-items:flex-start;flex-direction:column}
+  nav{gap:12px}
+  .hero{padding:65px 7%}
+  section{padding:55px 7%}
+  .quiz-wrap{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ SỨ GIẢ NGOẠI GIAO</div>
+  <nav>
+    <a href="#home">Trang chủ</a>
+    <a href="#timeline">Dòng thời gian</a>
+    <a href="#relations">Quan hệ quốc tế</a>
+    <a href="#quiz">Thử thách</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">HÀNH TRÌNH LỊCH SỬ • 1945 – NAY</div>
+    <h1>Hành trình<br>ngoại giao Việt Nam</h1>
+    <p>
+      Khám phá những dấu mốc ngoại giao quan trọng,
+      gặp gỡ các quốc gia, giải mã những sự kiện lịch sử
+      và tìm hiểu hành trình Việt Nam hội nhập với thế giới.
+    </p>
+    <a class="btn" href="#timeline">BẮT ĐẦU KHÁM PHÁ →</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>1945</strong><p>Khởi đầu hành trình</p></div>
+  <div class="stat"><strong>80 năm</strong><p>Phát triển ngoại giao</p></div>
+  <div class="stat"><strong>7</strong><p>Giai đoạn lịch sử</p></div>
+  <div class="stat"><strong>∞</strong><p>Khám phá và học hỏi</p></div>
+</div>
+
+<section class="dark" id="timeline">
+  <div class="section-title">
+    <span>CHẶNG ĐƯỜNG LỊCH SỬ</span>
+    <h2>Dòng thời gian ngoại giao</h2>
+    <p>Những dấu mốc quan trọng trong hành trình đối ngoại Việt Nam.</p>
+  </div>
+  <div class="timeline">
+    <div class="event">
+      <div class="year">1945 – 1946</div>
+      <h3>Đặt nền móng ngoại giao Việt Nam</h3>
+      <p>Nước Việt Nam Dân chủ Cộng hòa ra đời. Hoạt động đối ngoại tập trung bảo vệ nền độc lập và tranh thủ sự ủng hộ quốc tế. Hiệp định Sơ bộ được ký ngày 6/3/1946.</p>
+    </div>
+    <div class="event">
+      <div class="year">1946 – 1954</div>
+      <h3>Ngoại giao trong kháng chiến chống Pháp</h3>
+      <p>Việt Nam mở rộng quan hệ quốc tế. Năm 1950, Trung Quốc và Liên Xô lần lượt thiết lập quan hệ ngoại giao với Việt Nam Dân chủ Cộng hòa. Hội nghị Giơ-ne-vơ diễn ra năm 1954.</p>
+    </div>
+    <div class="event">
+      <div class="year">1954 – 1975</div>
+      <h3>Đấu tranh ngoại giao vì thống nhất đất nước</h3>
+      <p>Ngoại giao phối hợp với đấu tranh quân sự và chính trị. Hiệp định Paris được ký ngày 27/1/1973.</p>
+    </div>
+    <div class="event">
+      <div class="year">1975 – 1986</div>
+      <h3>Thống nhất và bảo vệ Tổ quốc</h3>
+      <p>Việt Nam mở rộng quan hệ quốc tế, gia nhập Liên hợp quốc ngày 20/9/1977.</p>
+    </div>
+    <div class="event">
+      <div class="year">1986 – 1995</div>
+      <h3>Đổi mới tư duy đối ngoại</h3>
+      <p>Việt Nam thúc đẩy mở rộng quan hệ. Bình thường hóa quan hệ với Trung Quốc năm 1991 và Hoa Kỳ năm 1995; gia nhập ASEAN ngày 28/7/1995.</p>
+    </div>
+    <div class="event">
+      <div class="year">1995 – 2010</div>
+      <h3>Đa phương hóa và hội nhập</h3>
+      <p>Việt Nam gia nhập APEC năm 1998, WTO ngày 11/1/2007 và tham gia ngày càng sâu vào các cơ chế quốc tế.</p>
+    </div>
+    <div class="event">
+      <div class="year">2011 – nay</div>
+      <h3>Hội nhập quốc tế toàn diện</h3>
+      <p>Việt Nam tăng cường hợp tác đa phương, tham gia gìn giữ hòa bình Liên hợp quốc và mở rộng quan hệ đối tác với nhiều quốc gia.</p>
+    </div>
+  </div>
+</section>
+
+<section id="relations">
+  <div class="section-title">
+    <span>KHÔNG GIAN QUỐC TẾ</span>
+    <h2>Những cánh cửa ngoại giao</h2>
+    <p>Khám phá một số mối quan hệ quốc tế tiêu biểu của Việt Nam.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">🇨🇳</div>
+      <h3>Việt Nam – Trung Quốc</h3>
+      <p>Thiết lập quan hệ ngoại giao ngày 18/1/1950. Hai nước bình thường hóa quan hệ năm 1991.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🇷🇺</div>
+      <h3>Việt Nam – Liên Xô / Nga</h3>
+      <p>Liên Xô thiết lập quan hệ ngoại giao với Việt Nam ngày 30/1/1950. Việt Nam và Nga xác lập quan hệ đối tác chiến lược năm 2001.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🇺🇸</div>
+      <h3>Việt Nam – Hoa Kỳ</h3>
+      <p>Bình thường hóa quan hệ ngoại giao ngày 11/7/1995. Nâng cấp lên Đối tác chiến lược toàn diện tháng 9/2023.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🇯🇵</div>
+      <h3>Việt Nam – Nhật Bản</h3>
+      <p>Thiết lập quan hệ ngoại giao ngày 21/9/1973. Nâng cấp lên Đối tác chiến lược toàn diện năm 2023.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🇮🇳</div>
+      <h3>Việt Nam – Ấn Độ</h3>
+      <p>Thiết lập quan hệ ngoại giao ngày 7/1/1972. Quan hệ được nâng cấp qua nhiều giai đoạn hợp tác.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🇦🇺</div>
+      <h3>Việt Nam – Australia</h3>
+      <p>Thiết lập quan hệ ngoại giao ngày 26/2/1973. Nâng cấp lên Đối tác chiến lược toàn diện tháng 3/2024.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="quiz">
+  <div class="section-title">
+    <span>THỬ THÁCH KIẾN THỨC</span>
+    <h2>Giải mã lịch sử ngoại giao</h2>
+    <p>Trả lời câu hỏi để chứng minh bản lĩnh của một Sứ giả ngoại giao.</p>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-top">
+      <span id="progress">CÂU 1 / 8</span>
+      <span>ĐIỂM: <span id="score">0</span></span>
+    </div>
+    <h3 id="question">Việt Nam chính thức gia nhập ASEAN vào ngày nào?</h3>
+    <div class="answers" id="answers"></div>
+    <div id="feedback"></div>
+    <button class="btn" id="next">CÂU TIẾP THEO →</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>SỨ GIẢ NGOẠI GIAO</strong><br>
+  Website trò chơi học tập Lịch sử ngoại giao Việt Nam 1945–nay.<br>
+  Sản phẩm giáo dục lịch sử tương tác.
+  <br>© 2026 • Học lịch sử qua trải nghiệm
+</footer>
+
+<script>
+const questions = [
+{
+ q:"Việt Nam chính thức gia nhập ASEAN vào ngày nào?",
+ a:["28/7/1995","20/9/1977","11/1/2007","27/1/1973"],
+ c:0,
+ e:"Ngày 28/7/1995, Việt Nam chính thức trở thành thành viên thứ 7 của ASEAN."
+},
+{
+ q:"Hiệp định Paris về Việt Nam được ký vào thời gian nào?",
+ a:["6/3/1946","20/7/1954","27/1/1973","30/4/1975"],
+ c:2,
+ e:"Hiệp định Paris được ký ngày 27/1/1973."
+},
+{
+ q:"Việt Nam trở thành thành viên Liên hợp quốc năm nào?",
+ a:["1950","1977","1986","1995"],
+ c:1,
+ e:"Ngày 20/9/1977, Việt Nam trở thành thành viên Liên hợp quốc."
+},
+{
+ q:"Nước nào thiết lập quan hệ ngoại giao với Việt Nam ngày 18/1/1950?",
+ a:["Nhật Bản","Ấn Độ","Trung Quốc","Hoa Kỳ"],
+ c:2,
+ e:"Trung Quốc thiết lập quan hệ ngoại giao với Việt Nam ngày 18/1/1950."
+},
+{
+ q:"Việt Nam chính thức gia nhập WTO ngày nào?",
+ a:["28/7/1995","11/1/2007","1/8/2020","20/9/1977"],
+ c:1,
+ e:"Việt Nam chính thức trở thành thành viên WTO ngày 11/1/2007."
+},
+{
+ q:"Đại hội nào khởi xướng công cuộc Đổi mới ở Việt Nam?",
+ a:["Đại hội IV","Đại hội V","Đại hội VI","Đại hội VII"],
+ c:2,
+ e:"Đại hội VI của Đảng diễn ra tháng 12/1986, khởi xướng công cuộc Đổi mới."
+},
+{
+ q:"Việt Nam và Hoa Kỳ tuyên bố bình thường hóa quan hệ ngoại giao năm nào?",
+ a:["1973","1986","1991","1995"],
+ c:3,
+ e:"Ngày 11/7/1995, hai nước tuyên bố bình thường hóa quan hệ ngoại giao."
+},
+{
+ q:"Việt Nam và Australia nâng cấp quan hệ lên Đối tác chiến lược toàn diện năm nào?",
+ a:["2010","2017","2020","2024"],
+ c:3,
+ e:"Hai nước nâng cấp quan hệ lên Đối tác chiến lược toàn diện ngày 7/3/2024."
+}
+];
+
+let current=0, score=0, answered=false;
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById("progress").textContent=
+ "CÂU "+(current+1)+" / "+questions.length;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").style.display="none";
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const button=document.createElement("button");
+  button.className="answer";
+  button.textContent=String.fromCharCode(65+i)+". "+answer;
+  button.onclick=()=>chooseAnswer(i,button);
+  box.appendChild(button);
+ });
+}
+
+function chooseAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".answer");
+ buttons[q.c].classList.add("correct");
+ if(index===q.c){
+  score+=10;
+  document.getElementById("feedback").textContent=
+   "✓ Chính xác! "+q.e;
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("feedback").textContent=
+   "Chưa chính xác. "+q.e;
+ }
+ document.getElementById("score").textContent=score;
+ document.getElementById("next").style.display="inline-block";
+}
+
+document.getElementById("next").onclick=()=>{
+ current++;
+ if(current<questions.length){
+  showQuestion();
+ }else{
+  document.getElementById("progress").textContent="HOÀN THÀNH";
+  document.getElementById("question").textContent=
+   "Chúc mừng bạn đã hoàn thành hành trình!";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("feedback").textContent=
+   "Bạn đạt "+score+"/"+(questions.length*10)+
+   " điểm. Hãy tiếp tục khám phá lịch sử ngoại giao Việt Nam!";
+  const btn=document.getElementById("next");
+  btn.textContent="CHƠI LẠI ↻";
+  btn.onclick=()=>{
+   current=0;score=0;
+   document.getElementById("score").textContent=0;
+   btn.textContent="CÂU TIẾP THEO →";
+   btn.onclick=nextQuestion;
+   showQuestion();
+  };
+ }
+};
+function nextQuestion(){
+ current++;
+ if(current<questions.length)showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
