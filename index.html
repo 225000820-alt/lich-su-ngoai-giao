@@ -452,5 +452,599 @@ function nextQuestion(){
 }
 showQuestion();
 </script>
+
+<!-- =========================================
+     BẢN ĐỒ NGOẠI GIAO VIỆT NAM 1945–NAY
+     Leaflet + World Atlas + TopoJSON
+========================================= -->
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<style>
+#diplomacy-map {
+  background: #0b1730;
+  color: #ffffff;
+  padding: 55px 20px;
+  font-family: Arial, sans-serif;
+}
+
+#diplomacy-map .map-container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+#diplomacy-map h2 {
+  color: #e8c875;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+#diplomacy-map .map-intro {
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+#diplomacy-map .map-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+#diplomacy-map input {
+  flex: 1;
+  min-width: 220px;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #52627a;
+  background: #142440;
+  color: white;
+  font-size: 15px;
+}
+
+#diplomacy-map button {
+  padding: 12px 18px;
+  background: #d4ad55;
+  border: none;
+  border-radius: 8px;
+  color: #142440;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#diplomacy-map button:hover {
+  background: #f0d58b;
+}
+
+#world-map {
+  height: 540px;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid #52627a;
+  z-index: 1;
+  background: #142440;
+}
+
+#country-info {
+  margin-top: 20px;
+  padding: 25px;
+  background: #142440;
+  border: 1px solid #344b6c;
+  border-radius: 12px;
+  line-height: 1.8;
+  min-height: 130px;
+}
+
+#country-info h3 {
+  color: #e8c875;
+  margin-top: 0;
+}
+
+#country-info .muted {
+  color: #cbd5e1;
+}
+
+#map-status {
+  color: #cbd5e1;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+#map-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+#map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#map-legend i {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+@media(max-width:600px) {
+  #world-map {
+    height: 400px;
+  }
+
+  #diplomacy-map h2 {
+    font-size: 23px;
+  }
+}
+</style>
+
+<section id="diplomacy-map">
+  <div class="map-container">
+
+    <h2>BẢN ĐỒ NGOẠI GIAO VIỆT NAM</h2>
+
+    <p class="map-intro">
+      Khám phá lịch sử quan hệ ngoại giao Việt Nam
+      với các quốc gia trên thế giới từ năm 1945 đến nay.
+      Nhấn vào từng quốc gia để tìm hiểu.
+    </p>
+
+    <div class="map-tools">
+      <input
+        id="country-search"
+        type="search"
+        placeholder="Tìm quốc gia..."
+        aria-label="Tìm quốc gia"
+      />
+      <button id="search-country" type="button">
+        TÌM KIẾM
+      </button>
+      <button id="reset-map" type="button">
+        TOÀN CẢNH
+      </button>
+    </div>
+
+    <div id="map-legend">
+      <span>
+        <i style="background:#d4ad55"></i>
+        Có hồ sơ dữ liệu mẫu
+      </span>
+      <span>
+        <i style="background:#29415f"></i>
+        Chưa có hồ sơ dữ liệu
+      </span>
+    </div>
+
+    <div id="world-map"></div>
+
+    <p id="map-status" aria-live="polite">
+      Đang chuẩn bị dữ liệu bản đồ...
+    </p>
+
+    <div id="country-info" aria-live="polite">
+      <h3>HÃY CHỌN MỘT QUỐC GIA</h3>
+      <p class="muted">
+        Nhấn trực tiếp vào một quốc gia trên bản đồ
+        để xem thông tin quan hệ ngoại giao với Việt Nam.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+<script>
+(function () {
+  function startDiplomacyMap() {
+
+    const mapElement = document.getElementById("world-map");
+
+    if (!mapElement || !window.L || !window.topojson) {
+      return;
+    }
+
+    if (mapElement.dataset.initialized === "true") {
+      return;
+    }
+
+    mapElement.dataset.initialized = "true";
+
+    const info = document.getElementById("country-info");
+    const status = document.getElementById("map-status");
+    const searchInput = document.getElementById("country-search");
+
+    // HỒ SƠ DỮ LIỆU BAN ĐẦU
+    // Mã quốc gia theo ISO 3166-1 numeric.
+
+    const diplomaticData = {
+      "156": {
+        name: "Trung Quốc",
+        date: "18/01/1950",
+        history: "Việt Nam và Trung Quốc thiết lập quan hệ ngoại giao ngày 18/01/1950.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Trung Quốc."
+      },
+
+      "643": {
+        name: "Liên bang Nga",
+        date: "30/01/1950 (Việt Nam – Liên Xô)",
+        history: "Việt Nam thiết lập quan hệ ngoại giao với Liên Xô ngày 30/01/1950. Liên bang Nga kế thừa quan hệ với Việt Nam sau khi Liên Xô tan rã.",
+        source: "Cần phân biệt mốc quan hệ Việt Nam – Liên Xô và Việt Nam – Liên bang Nga."
+      },
+
+      "392": {
+        name: "Nhật Bản",
+        date: "21/09/1973",
+        history: "Việt Nam và Nhật Bản chính thức thiết lập quan hệ ngoại giao ngày 21/09/1973.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Nhật Bản."
+      },
+
+      "356": {
+        name: "Ấn Độ",
+        date: "07/01/1972",
+        history: "Việt Nam và Ấn Độ chính thức thiết lập quan hệ ngoại giao ngày 07/01/1972.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Ấn Độ."
+      },
+
+      "840": {
+        name: "Hoa Kỳ",
+        date: "11/07/1995",
+        history: "Việt Nam và Hoa Kỳ tuyên bố bình thường hóa quan hệ và thiết lập quan hệ ngoại giao ngày 11/07/1995.",
+        source: "Mốc bình thường hóa và thiết lập quan hệ ngoại giao Việt Nam – Hoa Kỳ."
+      },
+
+      "036": {
+        name: "Australia",
+        date: "26/02/1973",
+        history: "Việt Nam và Australia thiết lập quan hệ ngoại giao ngày 26/02/1973.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Australia."
+      },
+
+      "418": {
+        name: "Lào",
+        date: "05/09/1962",
+        history: "Việt Nam và Lào chính thức thiết lập quan hệ ngoại giao ngày 05/09/1962.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Lào."
+      },
+
+      "116": {
+        name: "Campuchia",
+        date: "24/06/1967",
+        history: "Việt Nam và Campuchia thiết lập quan hệ ngoại giao ngày 24/06/1967.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Campuchia."
+      },
+
+      "360": {
+        name: "Indonesia",
+        date: "30/12/1955",
+        history: "Việt Nam và Indonesia thiết lập quan hệ ngoại giao ngày 30/12/1955.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Indonesia."
+      },
+
+      "250": {
+        name: "Pháp",
+        date: "12/04/1973",
+        history: "Việt Nam và Pháp thiết lập quan hệ ngoại giao ngày 12/04/1973.",
+        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Pháp."
+      }
+    };
+
+    // Tên tiếng Việt cho các quốc gia tiêu biểu.
+
+    const vietnameseNames = {
+      "156": "Trung Quốc",
+      "643": "Liên bang Nga",
+      "392": "Nhật Bản",
+      "356": "Ấn Độ",
+      "840": "Hoa Kỳ",
+      "036": "Australia",
+      "418": "Lào",
+      "116": "Campuchia",
+      "360": "Indonesia",
+      "250": "Pháp",
+      "410": "Hàn Quốc",
+      "764": "Thái Lan",
+      "704": "Việt Nam",
+      "608": "Philippines",
+      "458": "Malaysia",
+      "702": "Singapore",
+      "104": "Myanmar",
+      "050": "Bangladesh",
+      "586": "Pakistan",
+      "682": "Ả Rập Xê Út",
+      "276": "Đức",
+      "826": "Vương quốc Anh",
+      "380": "Italy",
+      "724": "Tây Ban Nha",
+      "124": "Canada",
+      "076": "Brazil",
+      "710": "Nam Phi",
+      "566": "Nigeria",
+      "818": "Ai Cập",
+      "792": "Thổ Nhĩ Kỳ"
+    };
+
+    // Khởi tạo bản đồ.
+
+    const map = L.map("world-map", {
+      minZoom: 2,
+      maxZoom: 7
+    }).setView([20, 10], 2);
+
+    L.tileLayer(
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19
+      }
+    ).addTo(map);
+
+    let countryLayer;
+    let allCountries = [];
+
+    function getId(feature) {
+      return String(feature.id).padStart(3, "0");
+    }
+
+    function getName(feature) {
+      const id = getId(feature);
+
+      return vietnameseNames[id] ||
+        (feature.properties && feature.properties.name) ||
+        "Quốc gia chưa xác định";
+    }
+
+    function defaultStyle(feature) {
+      const id = getId(feature);
+
+      return {
+        color: "#ffffff",
+        weight: 0.7,
+        fillColor: diplomaticData[id] ? "#d4ad55" : "#29415f",
+        fillOpacity: 0.85
+      };
+    }
+
+    function showCountry(feature) {
+
+      const id = getId(feature);
+      const name = getName(feature);
+      const country = diplomaticData[id];
+
+      info.replaceChildren();
+
+      const heading = document.createElement("h3");
+      heading.textContent = name.toUpperCase();
+      info.appendChild(heading);
+
+      if (country) {
+
+        const date = document.createElement("p");
+        date.textContent =
+          "Ngày thiết lập quan hệ: " + country.date;
+
+        const history = document.createElement("p");
+        history.textContent = country.history;
+
+        const source = document.createElement("p");
+        source.className = "muted";
+        source.textContent = "Ghi chú: " + country.source;
+
+        info.append(date, history, source);
+
+      } else {
+
+        const message = document.createElement("p");
+        message.className = "muted";
+        message.textContent =
+          "Quốc gia đã được chọn. Hồ sơ quan hệ ngoại giao với Việt Nam chưa được bổ sung vào cơ sở dữ liệu của website.";
+
+        info.appendChild(message);
+
+        const note = document.createElement("p");
+        note.className = "muted";
+        note.textContent =
+          "Chưa thể kết luận tình trạng quan hệ ngoại giao chỉ từ việc quốc gia xuất hiện trên bản đồ.";
+
+        info.appendChild(note);
+      }
+
+      info.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+
+    function selectCountry(feature) {
+
+      showCountry(feature);
+
+      if (countryLayer) {
+        countryLayer.eachLayer(function(layer) {
+          if (layer.feature === feature) {
+            layer.setStyle({
+              color: "#ffffff",
+              weight: 2.5,
+              fillColor: "#f3d58b",
+              fillOpacity: 1
+            });
+
+            if (layer.bringToFront) {
+              layer.bringToFront();
+            }
+          } else {
+            countryLayer.resetStyle(layer);
+          }
+        });
+      }
+    }
+
+    // Tải dữ liệu địa lý của toàn bộ quốc gia.
+
+    status.textContent = "Đang tải dữ liệu các quốc gia...";
+
+    fetch(
+      "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
+    )
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error("Không tải được dữ liệu bản đồ.");
+        }
+        return response.json();
+      })
+      .then(function(data) {
+
+        const collection = topojson.feature(
+          data,
+          data.objects.countries
+        );
+
+        allCountries = collection.features;
+
+        countryLayer = L.geoJSON(collection, {
+
+          style: defaultStyle,
+
+          onEachFeature: function(feature, layer) {
+
+            layer.on("click", function() {
+              selectCountry(feature);
+            });
+
+            layer.on("mouseover", function() {
+              layer.setStyle({
+                weight: 1.8,
+                color: "#ffffff",
+                fillOpacity: 1
+              });
+            });
+
+            layer.on("mouseout", function() {
+              countryLayer.resetStyle(layer);
+            });
+
+          }
+
+        }).addTo(map);
+
+        status.textContent =
+          "Đã tải " + allCountries.length +
+          " vùng lãnh thổ trên bản đồ. Có " +
+          Object.keys(diplomaticData).length +
+          " hồ sơ ngoại giao mẫu đang được tích hợp.";
+
+      })
+      .catch(function(error) {
+
+        status.textContent =
+          "Không thể tải bản đồ. Hãy kiểm tra kết nối Internet và tải lại trang.";
+
+        console.error(error);
+
+      });
+
+    // Tìm kiếm quốc gia.
+
+    function searchCountry() {
+
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      if (!keyword) {
+        status.textContent = "Hãy nhập tên quốc gia cần tìm.";
+        return;
+      }
+
+      const found = allCountries.find(function(feature) {
+
+        const name = getName(feature).toLowerCase();
+
+        const originalName =
+          String(
+            (feature.properties && feature.properties.name) || ""
+          ).toLowerCase();
+
+        return name.includes(keyword) ||
+          originalName.includes(keyword);
+
+      });
+
+      if (!found) {
+        status.textContent =
+          "Không tìm thấy quốc gia. Hãy thử tên tiếng Anh hoặc tiếng Việt.";
+        return;
+      }
+
+      selectCountry(found);
+
+      const bounds = L.geoJSON(found).getBounds();
+
+      if (bounds.isValid()) {
+        map.fitBounds(bounds, {
+          padding: [25, 25],
+          maxZoom: 5
+        });
+      }
+
+      status.textContent =
+        "Đã tìm thấy: " + getName(found);
+    }
+
+    document
+      .getElementById("search-country")
+      .addEventListener("click", searchCountry);
+
+    searchInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        searchCountry();
+      }
+    });
+
+    document
+      .getElementById("reset-map")
+      .addEventListener("click", function() {
+        map.setView([20, 10], 2);
+        searchInput.value = "";
+
+        info.innerHTML =
+          "<h3>HÃY CHỌN MỘT QUỐC GIA</h3>" +
+          "<p class='muted'>Nhấn vào quốc gia trên bản đồ để khám phá.</p>";
+
+        if (countryLayer) {
+          countryLayer.resetStyle();
+        }
+      });
+
+    // Sửa kích thước bản đồ khi trình duyệt hiển thị.
+
+    setTimeout(function() {
+      map.invalidateSize();
+    }, 300);
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      startDiplomacyMap
+    );
+  } else {
+    startDiplomacyMap();
+  }
+
+})();
+</script>
+
 </body>
 </html>
