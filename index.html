@@ -897,66 +897,613 @@ renderTimeline();
 ========================== */
 
 const questions=[
+
 {
-q:"Việt Nam Dân chủ Cộng hòa được thành lập vào ngày nào?",
-a:["02/09/1945","19/08/1945","06/03/1946","07/05/1954"],
-correct:0,
-explain:"Ngày 02/09/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập."
+q:"[1945–1954] Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa được Chủ tịch Hồ Chí Minh đọc vào ngày nào?",
+a:["19/08/1945","02/09/1945","06/03/1946","19/12/1946"],correct:1,
+explain:"Ngày 02/09/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập."
 },
 {
-q:"Việt Nam thiết lập quan hệ ngoại giao với Trung Quốc vào năm nào?",
-a:["1945","1950","1954","1960"],
-correct:1,
-explain:"Hai nước thiết lập quan hệ ngoại giao ngày 18/01/1950."
+q:"[1945–1954] Hiệp định Sơ bộ Việt – Pháp được ký vào ngày nào?",
+a:["06/03/1946","14/09/1946","19/12/1946","21/07/1954"],correct:0,
+explain:"Hiệp định Sơ bộ được ký ngày 06/03/1946."
 },
 {
-q:"Việt Nam thiết lập quan hệ ngoại giao với Liên Xô vào ngày nào?",
-a:["18/01/1950","30/01/1950","07/01/1972","21/09/1973"],
-correct:1,
+q:"[1945–1954] Theo Hiệp định Sơ bộ ngày 06/03/1946, Pháp công nhận Việt Nam là một quốc gia như thế nào?",
+a:["Quốc gia độc lập hoàn toàn","Quốc gia tự do nằm trong Liên bang Đông Dương và Liên hiệp Pháp","Thuộc địa tự trị của Pháp","Quốc gia trung lập dưới sự bảo hộ quốc tế"],correct:1,
+explain:"Pháp công nhận Việt Nam là một quốc gia tự do, có chính phủ, nghị viện, quân đội và tài chính riêng, nằm trong Liên bang Đông Dương và Liên hiệp Pháp."
+},
+{
+q:"[1945–1954] Tạm ước Việt – Pháp được ký vào ngày nào?",
+a:["06/03/1946","14/09/1946","19/12/1946","07/05/1954"],correct:1,
+explain:"Tạm ước Việt – Pháp được ký ngày 14/09/1946 tại Pháp."
+},
+{
+q:"[1945–1954] Mục tiêu quan trọng của hoạt động ngoại giao Việt Nam trong năm 1946 là gì?",
+a:["Mở rộng thuộc địa","Tranh thủ hòa bình, kéo dài thời gian chuẩn bị lực lượng","Gia nhập ASEAN","Gia nhập Liên hợp quốc"],correct:1,
+explain:"Chính phủ Việt Nam tìm cách hòa hoãn, tranh thủ thời gian để củng cố chính quyền và chuẩn bị lực lượng."
+},
+{
+q:"[1945–1954] Cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ vào ngày nào?",
+a:["02/09/1945","06/03/1946","19/12/1946","07/05/1954"],correct:2,
+explain:"Ngày 19/12/1946, cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ."
+},
+{
+q:"[1945–1954] Việt Nam thiết lập quan hệ ngoại giao với nước Cộng hòa Nhân dân Trung Hoa vào ngày nào?",
+a:["18/01/1950","30/01/1950","07/01/1972","21/09/1973"],correct:0,
+explain:"Ngày 18/01/1950, Việt Nam và Trung Quốc chính thức thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1945–1954] Việt Nam thiết lập quan hệ ngoại giao với Liên Xô vào ngày nào?",
+a:["18/01/1950","30/01/1950","05/09/1962","27/01/1973"],correct:1,
 explain:"Ngày 30/01/1950, Việt Nam và Liên Xô thiết lập quan hệ ngoại giao."
 },
 {
-q:"Hiệp định Genève về đình chỉ chiến sự ở Việt Nam được ký năm nào?",
-a:["1946","1950","1954","1973"],
-correct:2,
+q:"[1945–1954] Ý nghĩa nổi bật của việc Trung Quốc và Liên Xô thiết lập quan hệ ngoại giao với Việt Nam năm 1950 là gì?",
+a:["Việt Nam lập tức gia nhập Liên hợp quốc","Việt Nam phá vỡ thế bị cô lập về ngoại giao, mở rộng quan hệ quốc tế","Chiến tranh Đông Dương kết thúc ngay","Việt Nam trở thành thành viên ASEAN"],correct:1,
+explain:"Sự kiện này mở ra bước phát triển mới trong quan hệ đối ngoại và góp phần nâng cao vị thế quốc tế của Việt Nam."
+},
+{
+q:"[1945–1954] Chiến dịch Điện Biên Phủ kết thúc thắng lợi vào ngày nào?",
+a:["07/05/1954","21/07/1954","27/01/1973","30/04/1975"],correct:0,
+explain:"Ngày 07/05/1954, chiến dịch Điện Biên Phủ kết thúc thắng lợi."
+},
+{
+q:"[1945–1954] Hội nghị Genève về Đông Dương được khai mạc vào năm nào?",
+a:["1946","1950","1954","1956"],correct:2,
+explain:"Hội nghị Genève về Đông Dương diễn ra trong năm 1954."
+},
+{
+q:"[1945–1954] Hiệp định Genève về đình chỉ chiến sự ở Việt Nam được ký ngày nào?",
+a:["07/05/1954","20/07/1954","21/07/1954","02/09/1954"],correct:2,
 explain:"Các văn kiện về đình chỉ chiến sự ở Việt Nam được ký ngày 21/07/1954."
 },
 {
-q:"Hiệp định Paris về Việt Nam được ký vào ngày nào?",
-a:["02/09/1945","21/07/1954","27/01/1973","30/04/1975"],
-correct:2,
+q:"[1945–1954] Theo Hiệp định Genève năm 1954, giới tuyến quân sự tạm thời ở Việt Nam được xác định gần vĩ tuyến nào?",
+a:["Vĩ tuyến 13","Vĩ tuyến 16","Vĩ tuyến 17","Vĩ tuyến 20"],correct:2,
+explain:"Giới tuyến quân sự tạm thời được xác định gần vĩ tuyến 17, không phải biên giới quốc gia lâu dài."
+},
+{
+q:"[1945–1954] Hiệp định Genève năm 1954 quy định việc thống nhất Việt Nam sẽ được thực hiện thông qua hình thức nào?",
+a:["Trưng cầu dân ý ngay năm 1954","Tổng tuyển cử tự do trong cả nước","Bầu cử riêng tại mỗi tỉnh","Một cuộc họp của Liên hợp quốc"],correct:1,
+explain:"Tuyên bố cuối cùng của Hội nghị Genève dự kiến tổng tuyển cử tự do trong cả nước vào tháng 7/1956."
+},
+{
+q:"[1945–1954] Quốc gia nào giữ vai trò Chủ tịch Hội nghị Genève năm 1954 cùng với Liên Xô?",
+a:["Hoa Kỳ","Anh","Nhật Bản","Ấn Độ"],correct:1,
+explain:"Anh và Liên Xô là hai nước đồng chủ tịch Hội nghị Genève năm 1954."
+},
+{
+q:"[1945–1954] Thành phần nào tham gia Ủy ban quốc tế giám sát và kiểm soát việc thi hành Hiệp định Genève ở Việt Nam?",
+a:["Ấn Độ, Canada, Ba Lan","Trung Quốc, Nhật Bản, Pháp","Anh, Hoa Kỳ, Liên Xô","Lào, Campuchia, Thái Lan"],correct:0,
+explain:"Ủy ban quốc tế giám sát và kiểm soát ở Việt Nam gồm Ấn Độ, Canada và Ba Lan."
+},
+{
+q:"[1945–1954] Hiệp định Genève năm 1954 liên quan trực tiếp đến việc chấm dứt chiến sự ở khu vực nào?",
+a:["Đông Bắc Á","Đông Dương","Nam Á","Tây Á"],correct:1,
+explain:"Hội nghị Genève năm 1954 giải quyết vấn đề đình chỉ chiến sự tại Đông Dương."
+},
+{
+q:"[1945–1954] Trong hoạt động ngoại giao năm 1946, Chính phủ Việt Nam chủ trương giải quyết xung đột với Pháp bằng biện pháp nào trước khi chiến tranh lan rộng?",
+a:["Đàm phán và hòa hoãn","Gia nhập một khối quân sự","Từ bỏ chính quyền","Chấm dứt mọi quan hệ quốc tế"],correct:0,
+explain:"Việt Nam chủ trương đàm phán để bảo vệ nền độc lập non trẻ và tranh thủ thời gian hòa bình."
+},
+{
+q:"[1945–1954] Thắng lợi Điện Biên Phủ năm 1954 tác động như thế nào đến Hội nghị Genève?",
+a:["Làm thất bại hoàn toàn hội nghị","Tạo thế mạnh cho Việt Nam trên bàn đàm phán","Khiến hội nghị chuyển sang vấn đề Triều Tiên","Làm Việt Nam rút khỏi hội nghị"],correct:1,
+explain:"Thắng lợi quân sự tạo cơ sở quan trọng để Việt Nam đấu tranh ngoại giao tại Hội nghị Genève."
+},
+{
+q:"[1945–1954] Bài học nổi bật từ hoạt động ngoại giao Việt Nam giai đoạn 1945–1954 là gì?",
+a:["Chỉ dựa vào một nước duy nhất","Kết hợp đấu tranh ngoại giao với đấu tranh chính trị và quân sự","Tách rời ngoại giao khỏi tình hình trong nước","Không cần tranh thủ sự ủng hộ quốc tế"],correct:1,
+explain:"Việt Nam kết hợp nhiều mặt trận đấu tranh, đồng thời tranh thủ sự ủng hộ quốc tế."
+},
+
+{
+q:"[1954–1975] Hội nghị Á – Phi tại Bandung diễn ra vào năm nào?",
+a:["1950","1954","1955","1960"],correct:2,
+explain:"Hội nghị Á – Phi tại Bandung, Indonesia, diễn ra tháng 4/1955."
+},
+{
+q:"[1954–1975] Hội nghị Bandung năm 1955 đề cao nguyên tắc nào trong quan hệ quốc tế?",
+a:["Can thiệp vào công việc nội bộ","Tôn trọng chủ quyền và không can thiệp công việc nội bộ","Thiết lập hệ thống thuộc địa mới","Ưu tiên sử dụng vũ lực"],correct:1,
+explain:"Tinh thần Bandung nhấn mạnh chủ quyền, bình đẳng, không can thiệp và chung sống hòa bình."
+},
+{
+q:"[1954–1975] Việt Nam và Cuba thiết lập quan hệ ngoại giao vào năm nào?",
+a:["1954","1960","1967","1973"],correct:1,
+explain:"Việt Nam và Cuba thiết lập quan hệ ngoại giao ngày 02/12/1960."
+},
+{
+q:"[1954–1975] Việt Nam và Lào chính thức thiết lập quan hệ ngoại giao vào ngày nào?",
+a:["05/09/1962","24/06/1967","07/01/1972","27/01/1973"],correct:0,
+explain:"Ngày 05/09/1962, Việt Nam và Lào chính thức thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1954–1975] Việt Nam và Campuchia thiết lập quan hệ ngoại giao vào ngày nào?",
+a:["18/01/1950","05/09/1962","24/06/1967","21/09/1973"],correct:2,
+explain:"Ngày 24/06/1967, Việt Nam và Campuchia thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1954–1975] Việt Nam và Ấn Độ thiết lập quan hệ ngoại giao vào ngày nào?",
+a:["07/01/1972","26/02/1973","12/04/1973","21/09/1973"],correct:0,
+explain:"Ngày 07/01/1972, Việt Nam và Ấn Độ thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1954–1975] Việt Nam và Australia thiết lập quan hệ ngoại giao vào ngày nào?",
+a:["07/01/1972","26/02/1973","12/04/1973","21/09/1973"],correct:1,
+explain:"Ngày 26/02/1973, Việt Nam và Australia thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1954–1975] Việt Nam và Pháp chính thức thiết lập quan hệ ngoại giao vào ngày nào?",
+a:["26/02/1973","12/04/1973","21/09/1973","11/07/1995"],correct:1,
+explain:"Ngày 12/04/1973, Việt Nam và Pháp thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1954–1975] Việt Nam và Nhật Bản thiết lập quan hệ ngoại giao vào ngày nào?",
+a:["07/01/1972","26/02/1973","12/04/1973","21/09/1973"],correct:3,
+explain:"Ngày 21/09/1973, Việt Nam và Nhật Bản thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1954–1975] Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký ngày nào?",
+a:["21/07/1954","27/01/1973","30/04/1975","20/09/1977"],correct:1,
 explain:"Hiệp định Paris được ký ngày 27/01/1973."
 },
 {
-q:"Việt Nam chính thức gia nhập ASEAN vào năm nào?",
-a:["1986","1990","1995","2007"],
-correct:2,
-explain:"Việt Nam gia nhập ASEAN ngày 28/07/1995."
+q:"[1954–1975] Hiệp định Paris năm 1973 được ký kết giữa những bên nào?",
+a:["Việt Nam Dân chủ Cộng hòa, Hoa Kỳ, Việt Nam Cộng hòa và Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam","Việt Nam, Trung Quốc, Liên Xô và Pháp","Việt Nam, Lào, Campuchia và Thái Lan","Hoa Kỳ, Liên Xô, Trung Quốc và Nhật Bản"],correct:0,
+explain:"Hiệp định Paris được ký bởi bốn bên tham gia Hội nghị Paris về Việt Nam."
 },
 {
-q:"Việt Nam trở thành thành viên Liên hợp quốc vào năm nào?",
-a:["1975","1977","1986","1995"],
-correct:1,
-explain:"Việt Nam chính thức gia nhập Liên hợp quốc ngày 20/09/1977."
+q:"[1954–1975] Nội dung cốt lõi của Hiệp định Paris năm 1973 đối với Việt Nam là gì?",
+a:["Chia Việt Nam thành hai quốc gia lâu dài","Hoa Kỳ và các nước cam kết tôn trọng các quyền dân tộc cơ bản của Việt Nam","Việt Nam gia nhập ASEAN","Việt Nam trở thành thành viên Liên hợp quốc"],correct:1,
+explain:"Hiệp định ghi nhận các quyền dân tộc cơ bản của nhân dân Việt Nam: độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ."
 },
 {
-q:"Việt Nam và Hoa Kỳ bình thường hóa quan hệ vào năm nào?",
-a:["1973","1986","1995","2000"],
-correct:2,
-explain:"Ngày 11/07/1995, hai nước tuyên bố bình thường hóa quan hệ và thiết lập quan hệ ngoại giao."
+q:"[1954–1975] Theo Hiệp định Paris năm 1973, Hoa Kỳ phải rút quân khỏi Việt Nam trong thời hạn bao lâu?",
+a:["30 ngày","45 ngày","60 ngày","90 ngày"],correct:2,
+explain:"Hiệp định quy định Hoa Kỳ rút hết quân và nhân viên quân sự trong thời hạn 60 ngày kể từ khi ký hiệp định."
 },
 {
-q:"Việt Nam chính thức gia nhập WTO vào năm nào?",
-a:["1995","2000","2007","2010"],
-correct:2,
-explain:"Ngày 11/01/2007, Việt Nam trở thành thành viên thứ 150 của WTO."
+q:"[1954–1975] Hội nghị Paris về Việt Nam bắt đầu từ năm nào?",
+a:["1965","1968","1970","1973"],correct:1,
+explain:"Hội nghị Paris về Việt Nam khai mạc năm 1968 và kéo dài đến khi Hiệp định được ký năm 1973."
 },
 {
-q:"Năm 2023, Việt Nam nâng cấp quan hệ lên Đối tác chiến lược toàn diện với quốc gia nào?",
-a:["Hoa Kỳ","Pháp","Australia","Indonesia"],
-correct:0,
-explain:"Việt Nam và Hoa Kỳ xác lập khuôn khổ Đối tác chiến lược toàn diện vào tháng 09/2023."
+q:"[1954–1975] Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam được thành lập vào ngày nào?",
+a:["02/09/1945","20/12/1960","08/06/1969","27/01/1973"],correct:2,
+explain:"Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam được thành lập ngày 08/06/1969."
+},
+{
+q:"[1954–1975] Vai trò của Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam tại Hội nghị Paris là gì?",
+a:["Đại diện cho chính quyền Sài Gòn","Đại diện cho lực lượng cách mạng miền Nam trong đàm phán","Đại diện cho Liên hợp quốc","Đại diện cho các nước ASEAN"],correct:1,
+explain:"Chính phủ Cách mạng lâm thời là một trong bốn bên tham gia ký Hiệp định Paris."
+},
+{
+q:"[1954–1975] Trong giai đoạn 1954–1975, ngoại giao Việt Nam có mối quan hệ như thế nào với đấu tranh quân sự?",
+a:["Hoàn toàn tách biệt","Hỗ trợ và phối hợp với đấu tranh quân sự, chính trị","Thay thế hoàn toàn đấu tranh quân sự","Không có liên hệ"],correct:1,
+explain:"Ba mặt trận quân sự, chính trị và ngoại giao phối hợp, hỗ trợ lẫn nhau."
+},
+{
+q:"[1954–1975] Thắng lợi nào tạo điều kiện trực tiếp để ký Hiệp định Paris năm 1973?",
+a:["Chiến thắng Điện Biên Phủ","Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 cùng quá trình đấu tranh trên chiến trường và bàn đàm phán","Chiến dịch Biên giới 1950","Chiến dịch Việt Bắc 1947"],correct:1,
+explain:"Tác động của đấu tranh trên chiến trường, đặc biệt từ năm 1968, góp phần thúc đẩy đàm phán Paris."
+},
+{
+q:"[1954–1975] Ý nghĩa đối ngoại của việc thiết lập quan hệ với nhiều nước trong giai đoạn 1954–1975 là gì?",
+a:["Thu hẹp sự ủng hộ quốc tế","Mở rộng mặt trận đoàn kết và tranh thủ sự ủng hộ quốc tế","Chấm dứt mọi hoạt động ngoại giao","Thay thế nhiệm vụ thống nhất đất nước"],correct:1,
+explain:"Việc mở rộng quan hệ giúp Việt Nam tranh thủ sự ủng hộ quốc tế đối với cuộc đấu tranh thống nhất đất nước."
+},
+{
+q:"[1954–1975] Hiệp định Paris được ký kết năm 1973 thể hiện rõ nhất vai trò nào của ngoại giao?",
+a:["Ngoại giao chỉ có ý nghĩa hình thức","Ngoại giao là một mặt trận quan trọng, phối hợp với quân sự và chính trị","Ngoại giao thay thế hoàn toàn các mặt trận khác","Ngoại giao không liên quan đến hòa bình"],correct:1,
+explain:"Hiệp định Paris cho thấy ngoại giao là một mặt trận quan trọng trong cuộc đấu tranh giành độc lập và thống nhất."
+},
+
+{
+q:"[1975–1986] Quốc hội quyết định lấy tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam vào năm nào?",
+a:["1975","1976","1977","1980"],correct:1,
+explain:"Ngày 02/07/1976, Quốc hội quyết định tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam."
+},
+{
+q:"[1975–1986] Việt Nam chính thức trở thành thành viên Liên hợp quốc vào ngày nào?",
+a:["02/07/1976","20/09/1977","03/11/1978","11/01/2007"],correct:1,
+explain:"Ngày 20/09/1977, Việt Nam chính thức gia nhập Liên hợp quốc."
+},
+{
+q:"[1975–1986] Khi gia nhập Liên hợp quốc năm 1977, Việt Nam là thành viên thứ bao nhiêu?",
+a:["100","120","149","160"],correct:2,
+explain:"Việt Nam trở thành thành viên thứ 149 của Liên hợp quốc."
+},
+{
+q:"[1975–1986] Việc Việt Nam gia nhập Liên hợp quốc có ý nghĩa nổi bật nào?",
+a:["Khẳng định vị thế và sự tham gia của Việt Nam trong đời sống quốc tế","Đưa Việt Nam ra khỏi mọi tổ chức quốc tế","Chấm dứt quan hệ với các nước láng giềng","Thay thế toàn bộ hoạt động ngoại giao song phương"],correct:0,
+explain:"Sự kiện đánh dấu bước hội nhập quan trọng của Việt Nam vào tổ chức quốc tế toàn cầu."
+},
+{
+q:"[1975–1986] Việt Nam gia nhập Hội đồng Tương trợ Kinh tế (SEV/Comecon) vào năm nào?",
+a:["1976","1977","1978","1980"],correct:2,
+explain:"Việt Nam gia nhập Hội đồng Tương trợ Kinh tế vào tháng 6/1978."
+},
+{
+q:"[1975–1986] Hiệp ước Hữu nghị và Hợp tác Việt Nam – Liên Xô được ký vào ngày nào?",
+a:["20/09/1977","29/06/1978","03/11/1978","02/07/1980"],correct:2,
+explain:"Hiệp ước Hữu nghị và Hợp tác Việt Nam – Liên Xô được ký ngày 03/11/1978."
+},
+{
+q:"[1975–1986] Hiệp ước Hữu nghị và Hợp tác Việt Nam – Liên Xô năm 1978 thể hiện điều gì?",
+a:["Quan hệ hợp tác và hữu nghị giữa hai nước","Việc Việt Nam gia nhập ASEAN","Việc bình thường hóa quan hệ với Hoa Kỳ","Việc ký Hiệp định Paris"],correct:0,
+explain:"Hiệp ước tạo khuôn khổ quan trọng cho quan hệ hữu nghị và hợp tác giữa Việt Nam và Liên Xô."
+},
+{
+q:"[1975–1986] Việt Nam và Thái Lan thiết lập quan hệ ngoại giao vào năm nào?",
+a:["1973","1976","1977","1986"],correct:1,
+explain:"Việt Nam và Thái Lan thiết lập quan hệ ngoại giao ngày 06/08/1976."
+},
+{
+q:"[1975–1986] Việt Nam và Philippines thiết lập quan hệ ngoại giao vào năm nào?",
+a:["1973","1975","1976","1978"],correct:2,
+explain:"Việt Nam và Philippines thiết lập quan hệ ngoại giao ngày 12/07/1976."
+},
+{
+q:"[1975–1986] Việt Nam và Singapore thiết lập quan hệ ngoại giao vào năm nào?",
+a:["1973","1976","1978","1986"],correct:0,
+explain:"Việt Nam và Singapore thiết lập quan hệ ngoại giao ngày 01/08/1973."
+},
+{
+q:"[1975–1986] Đại hội đại biểu toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam diễn ra vào năm nào?",
+a:["1975","1980","1986","1991"],correct:2,
+explain:"Đại hội VI diễn ra tháng 12/1986, mở đầu công cuộc Đổi mới."
+},
+{
+q:"[1975–1986] Đường lối Đổi mới năm 1986 tạo ra yêu cầu gì đối với hoạt động đối ngoại?",
+a:["Đóng cửa nền kinh tế","Mở rộng quan hệ, tranh thủ nguồn lực bên ngoài phục vụ phát triển","Chỉ duy trì quan hệ với một số nước","Từ bỏ hợp tác quốc tế"],correct:1,
+explain:"Đổi mới đặt ra yêu cầu mở rộng quan hệ đối ngoại, đa dạng hóa hợp tác để phục vụ phát triển đất nước."
+},
+{
+q:"[1975–1986] Trong giai đoạn sau năm 1975, mục tiêu đối ngoại quan trọng của Việt Nam là gì?",
+a:["Khôi phục đất nước và tranh thủ điều kiện quốc tế thuận lợi","Mở rộng chiến tranh ra khu vực","Từ chối viện trợ và hợp tác","Chấm dứt quan hệ với các nước xã hội chủ nghĩa"],correct:0,
+explain:"Việt Nam tập trung khắc phục hậu quả chiến tranh, xây dựng đất nước và mở rộng quan hệ quốc tế."
+},
+{
+q:"[1975–1986] Năm 1977, Việt Nam gia nhập tổ chức quốc tế nào?",
+a:["ASEAN","Liên hợp quốc","WTO","APEC"],correct:1,
+explain:"Việt Nam gia nhập Liên hợp quốc ngày 20/09/1977."
+},
+{
+q:"[1975–1986] Tổ chức nào Việt Nam gia nhập năm 1978?",
+a:["Hội đồng Tương trợ Kinh tế","ASEAN","WTO","APEC"],correct:0,
+explain:"Việt Nam gia nhập Hội đồng Tương trợ Kinh tế vào năm 1978."
+},
+{
+q:"[1975–1986] Đặc điểm nổi bật của bối cảnh quốc tế trong giai đoạn cuối thập niên 1970 và đầu thập niên 1980 là gì?",
+a:["Chiến tranh lạnh vẫn diễn ra và quan hệ quốc tế có nhiều căng thẳng","Toàn cầu hóa đã hoàn tất","ASEAN đã có đầy đủ 10 thành viên","Liên hợp quốc chấm dứt hoạt động"],correct:0,
+explain:"Đây là giai đoạn Chiến tranh lạnh còn căng thẳng, tác động mạnh đến môi trường đối ngoại của Việt Nam."
+},
+{
+q:"[1975–1986] Vì sao Việt Nam cần mở rộng quan hệ quốc tế sau khi thống nhất đất nước?",
+a:["Để cô lập nền kinh tế","Để tranh thủ sự ủng hộ, hợp tác và nguồn lực phục vụ tái thiết","Để ngừng phát triển kinh tế","Để từ bỏ chủ quyền quốc gia"],correct:1,
+explain:"Mở rộng quan hệ quốc tế giúp Việt Nam tranh thủ nguồn lực và điều kiện thuận lợi cho xây dựng đất nước."
+},
+{
+q:"[1975–1986] Đại hội VI năm 1986 đánh dấu bước chuyển quan trọng nào?",
+a:["Bắt đầu công cuộc Đổi mới","Thành lập ASEAN","Ký Hiệp định Genève","Gia nhập WTO"],correct:0,
+explain:"Đại hội VI đề ra đường lối Đổi mới toàn diện, trong đó có yêu cầu đổi mới tư duy đối ngoại."
+},
+{
+q:"[1975–1986] Một nguyên tắc cơ bản trong hoạt động đối ngoại của Việt Nam là gì?",
+a:["Đánh đổi chủ quyền để lấy viện trợ","Bảo đảm độc lập, tự chủ và tôn trọng lẫn nhau","Can thiệp vào công việc nội bộ nước khác","Chỉ hợp tác với quốc gia cùng chế độ"],correct:1,
+explain:"Độc lập, tự chủ và tôn trọng lẫn nhau là những nguyên tắc quan trọng trong đường lối đối ngoại."
+},
+{
+q:"[1975–1986] Bài học nào có thể rút ra từ hoạt động đối ngoại Việt Nam giai đoạn 1975–1986?",
+a:["Không cần thích ứng với tình hình quốc tế","Cần kết hợp lợi ích dân tộc với xu thế và điều kiện quốc tế","Đóng cửa để tránh mọi tác động bên ngoài","Chỉ coi trọng quan hệ quân sự"],correct:1,
+explain:"Đối ngoại cần xuất phát từ lợi ích dân tộc, đồng thời chủ động thích ứng với tình hình quốc tế."
+},
+
+{
+q:"[1986–2000] Đại hội VI năm 1986 đề ra đường lối nào?",
+a:["Cải cách ruộng đất","Đổi mới","Công nghiệp hóa lần thứ nhất","Kháng chiến toàn quốc"],correct:1,
+explain:"Đại hội VI đề ra đường lối Đổi mới, mở ra giai đoạn phát triển mới của đất nước."
+},
+{
+q:"[1986–2000] Việt Nam và Trung Quốc bình thường hóa quan hệ vào năm nào?",
+a:["1986","1989","1991","1995"],correct:2,
+explain:"Việt Nam và Trung Quốc bình thường hóa quan hệ vào tháng 11/1991."
+},
+{
+q:"[1986–2000] Hiệp định Paris về Campuchia được ký vào ngày nào?",
+a:["23/10/1991","11/11/1991","22/12/1992","28/07/1995"],correct:0,
+explain:"Hiệp định Paris về giải pháp chính trị toàn diện cho vấn đề Campuchia được ký ngày 23/10/1991."
+},
+{
+q:"[1986–2000] Việt Nam và Hàn Quốc thiết lập quan hệ ngoại giao vào ngày nào?",
+a:["22/12/1992","11/07/1995","28/07/1995","14/11/1998"],correct:0,
+explain:"Ngày 22/12/1992, Việt Nam và Hàn Quốc chính thức thiết lập quan hệ ngoại giao."
+},
+{
+q:"[1986–2000] Liên minh châu Âu (EU) và Việt Nam thiết lập quan hệ ngoại giao vào năm nào?",
+a:["1986","1990","1995","1998"],correct:1,
+explain:"Việt Nam và Cộng đồng châu Âu thiết lập quan hệ ngoại giao năm 1990."
+},
+{
+q:"[1986–2000] Hoa Kỳ tuyên bố bãi bỏ lệnh cấm vận thương mại đối với Việt Nam vào ngày nào?",
+a:["03/02/1994","11/07/1995","28/07/1995","10/12/2001"],correct:0,
+explain:"Ngày 03/02/1994, Tổng thống Bill Clinton tuyên bố bãi bỏ lệnh cấm vận thương mại đối với Việt Nam."
+},
+{
+q:"[1986–2000] Việt Nam và Hoa Kỳ tuyên bố bình thường hóa quan hệ ngoại giao vào ngày nào?",
+a:["03/02/1994","11/07/1995","28/07/1995","11/01/2007"],correct:1,
+explain:"Ngày 11/07/1995, hai nước tuyên bố bình thường hóa quan hệ ngoại giao."
+},
+{
+q:"[1986–2000] Việt Nam chính thức gia nhập ASEAN vào ngày nào?",
+a:["11/07/1995","28/07/1995","14/11/1998","11/01/2007"],correct:1,
+explain:"Ngày 28/07/1995, Việt Nam trở thành thành viên thứ bảy của ASEAN."
+},
+{
+q:"[1986–2000] Việt Nam trở thành thành viên thứ mấy của ASEAN khi gia nhập năm 1995?",
+a:["Thứ năm","Thứ sáu","Thứ bảy","Thứ tám"],correct:2,
+explain:"Việt Nam là thành viên thứ bảy của ASEAN."
+},
+{
+q:"[1986–2000] Hiệp định khung về hợp tác giữa Việt Nam và Cộng đồng châu Âu được ký năm nào?",
+a:["1990","1992","1995","1998"],correct:2,
+explain:"Hiệp định khung về hợp tác Việt Nam – Cộng đồng châu Âu được ký ngày 17/07/1995."
+},
+{
+q:"[1986–2000] Hội nghị cấp cao Á – Âu (ASEM) lần thứ nhất được tổ chức vào năm nào?",
+a:["1992","1995","1996","1998"],correct:2,
+explain:"Hội nghị cấp cao ASEM lần thứ nhất diễn ra tại Bangkok năm 1996; Việt Nam là thành viên sáng lập."
+},
+{
+q:"[1986–2000] Việt Nam gia nhập Diễn đàn Hợp tác Kinh tế châu Á – Thái Bình Dương (APEC) vào năm nào?",
+a:["1995","1996","1998","2001"],correct:2,
+explain:"Việt Nam trở thành thành viên APEC vào tháng 11/1998."
+},
+{
+q:"[1986–2000] Việt Nam gia nhập APEC cùng năm với sự kiện nào?",
+a:["Gia nhập ASEAN","Bình thường hóa quan hệ với Hoa Kỳ","Tham gia Hội nghị cấp cao ASEM lần thứ nhất","Gia nhập Liên hợp quốc"],correct:2,
+explain:"Việt Nam gia nhập APEC năm 1998; ASEM lần thứ nhất diễn ra năm 1996, vì vậy đáp án này không cùng năm."
+},
+{
+q:"[1986–2000] Việt Nam và Trung Quốc ký Hiệp ước biên giới trên đất liền vào ngày nào?",
+a:["23/10/1991","30/12/1999","10/12/2001","11/01/2007"],correct:1,
+explain:"Hiệp ước biên giới trên đất liền Việt Nam – Trung Quốc được ký ngày 30/12/1999."
+},
+{
+q:"[1986–2000] Chủ trương đối ngoại nổi bật của Việt Nam trong thời kỳ Đổi mới là gì?",
+a:["Đa phương hóa, đa dạng hóa quan hệ quốc tế","Chỉ quan hệ với một nhóm nước","Từ chối tham gia tổ chức quốc tế","Đóng cửa nền kinh tế"],correct:0,
+explain:"Việt Nam thực hiện đường lối độc lập, tự chủ, đa phương hóa và đa dạng hóa quan hệ quốc tế."
+},
+{
+q:"[1986–2000] Việc gia nhập ASEAN năm 1995 thể hiện bước chuyển nào trong đối ngoại Việt Nam?",
+a:["Tăng cường hội nhập khu vực","Rút khỏi các cơ chế khu vực","Chấm dứt quan hệ với các nước Đông Nam Á","Tham gia một liên minh quân sự"],correct:0,
+explain:"Gia nhập ASEAN đánh dấu bước hội nhập sâu hơn của Việt Nam vào khu vực Đông Nam Á."
+},
+{
+q:"[1986–2000] Sự kiện nào diễn ra trước trong tiến trình bình thường hóa quan hệ Việt Nam – Hoa Kỳ?",
+a:["Bình thường hóa quan hệ ngoại giao","Bãi bỏ lệnh cấm vận thương mại","Ký Hiệp định Thương mại song phương","Việt Nam gia nhập WTO"],correct:1,
+explain:"Hoa Kỳ bãi bỏ cấm vận thương mại tháng 02/1994, trước khi hai nước bình thường hóa quan hệ tháng 07/1995."
+},
+{
+q:"[1986–2000] Việc Việt Nam tham gia APEC năm 1998 có ý nghĩa chủ yếu nào?",
+a:["Mở rộng hợp tác kinh tế khu vực châu Á – Thái Bình Dương","Rút khỏi hợp tác ASEAN","Chấm dứt hội nhập kinh tế","Thay thế quan hệ song phương"],correct:0,
+explain:"APEC tạo thêm khuôn khổ để Việt Nam thúc đẩy hợp tác kinh tế và hội nhập khu vực."
+},
+{
+q:"[1986–2000] Việc bình thường hóa quan hệ với Trung Quốc năm 1991 có tác động nào?",
+a:["Mở ra giai đoạn mới trong quan hệ hai nước","Khiến Việt Nam rời Liên hợp quốc","Chấm dứt quan hệ với ASEAN","Làm Việt Nam gia nhập WTO"],correct:0,
+explain:"Bình thường hóa quan hệ mở ra giai đoạn mới trong quan hệ Việt Nam – Trung Quốc."
+},
+{
+q:"[1986–2000] Hiệp định Thương mại song phương Việt Nam – Hoa Kỳ được ký vào năm nào?",
+a:["1995","1998","2000","2007"],correct:2,
+explain:"Hiệp định Thương mại song phương Việt Nam – Hoa Kỳ được ký ngày 13/07/2000."
+},
+
+{
+q:"[2000–nay] Hiệp định Thương mại song phương Việt Nam – Hoa Kỳ có hiệu lực vào ngày nào?",
+a:["13/07/2000","10/12/2001","11/01/2007","01/08/2020"],correct:1,
+explain:"Hiệp định có hiệu lực từ ngày 10/12/2001."
+},
+{
+q:"[2000–nay] Việt Nam chính thức trở thành thành viên WTO vào ngày nào?",
+a:["28/07/1995","10/12/2001","11/01/2007","01/01/2019"],correct:2,
+explain:"Ngày 11/01/2007, Việt Nam chính thức trở thành thành viên Tổ chức Thương mại Thế giới."
+},
+{
+q:"[2000–nay] Việt Nam trở thành thành viên thứ bao nhiêu của WTO?",
+a:["149","150","151","160"],correct:1,
+explain:"Việt Nam trở thành thành viên thứ 150 của WTO."
+},
+{
+q:"[2000–nay] Việt Nam từng đảm nhiệm vai trò Ủy viên không thường trực Hội đồng Bảo an Liên hợp quốc trong nhiệm kỳ nào đầu tiên?",
+a:["2000–2001","2008–2009","2014–2015","2020–2021"],correct:1,
+explain:"Việt Nam đảm nhiệm vai trò Ủy viên không thường trực Hội đồng Bảo an Liên hợp quốc nhiệm kỳ 2008–2009."
+},
+{
+q:"[2000–nay] Việt Nam đảm nhiệm vai trò Chủ tịch ASEAN lần đầu tiên sau khi gia nhập tổ chức vào năm nào?",
+a:["1998","2005","2010","2015"],correct:2,
+explain:"Việt Nam đảm nhiệm Chủ tịch ASEAN năm 2010."
+},
+{
+q:"[2000–nay] Quan hệ Việt Nam – Hoa Kỳ được xác lập khuôn khổ Đối tác toàn diện vào năm nào?",
+a:["2007","2010","2013","2016"],correct:2,
+explain:"Hai nước xác lập quan hệ Đối tác toàn diện vào năm 2013."
+},
+{
+q:"[2000–nay] Việt Nam được bầu làm thành viên Hội đồng Nhân quyền Liên hợp quốc nhiệm kỳ 2014–2016 vào năm nào?",
+a:["2010","2011","2013","2016"],correct:2,
+explain:"Việt Nam được bầu vào Hội đồng Nhân quyền Liên hợp quốc ngày 12/11/2013."
+},
+{
+q:"[2000–nay] Cộng đồng ASEAN chính thức hình thành vào ngày nào?",
+a:["01/01/2010","31/12/2015","01/01/2019","01/08/2020"],correct:1,
+explain:"Cộng đồng ASEAN chính thức được thành lập ngày 31/12/2015."
+},
+{
+q:"[2000–nay] Việt Nam và Ấn Độ nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2007","2012","2016","2023"],correct:2,
+explain:"Việt Nam và Ấn Độ nâng cấp quan hệ lên Đối tác chiến lược toàn diện năm 2016."
+},
+{
+q:"[2000–nay] Việt Nam đăng cai Năm APEC vào năm nào?",
+a:["2010","2015","2017","2020"],correct:2,
+explain:"Việt Nam đăng cai Năm APEC 2017, với Hội nghị cấp cao APEC tại Đà Nẵng."
+},
+{
+q:"[2000–nay] Hiệp định CPTPP được ký kết vào năm nào?",
+a:["2015","2017","2018","2020"],correct:2,
+explain:"CPTPP được ký ngày 08/03/2018 tại Santiago, Chile."
+},
+{
+q:"[2000–nay] CPTPP có hiệu lực đối với Việt Nam từ ngày nào?",
+a:["01/01/2018","14/01/2019","01/01/2020","01/08/2020"],correct:1,
+explain:"CPTPP có hiệu lực đối với Việt Nam từ ngày 14/01/2019."
+},
+{
+q:"[2000–nay] Việt Nam đảm nhiệm vai trò Chủ tịch ASEAN lần thứ hai vào năm nào?",
+a:["2015","2017","2020","2022"],correct:2,
+explain:"Việt Nam đảm nhiệm Chủ tịch ASEAN năm 2020 với chủ đề gắn kết và chủ động thích ứng."
+},
+{
+q:"[2000–nay] Hiệp định Thương mại tự do Việt Nam – Liên minh châu Âu (EVFTA) có hiệu lực từ ngày nào?",
+a:["14/01/2019","31/12/2019","01/08/2020","01/01/2022"],correct:2,
+explain:"EVFTA chính thức có hiệu lực ngày 01/08/2020."
+},
+{
+q:"[2000–nay] Hiệp định RCEP được ký kết vào năm nào?",
+a:["2015","2018","2020","2022"],correct:2,
+explain:"Hiệp định Đối tác Kinh tế Toàn diện Khu vực (RCEP) được ký ngày 15/11/2020."
+},
+{
+q:"[2000–nay] RCEP chính thức có hiệu lực đối với Việt Nam vào ngày nào?",
+a:["01/01/2019","01/08/2020","01/01/2022","01/01/2023"],correct:2,
+explain:"RCEP có hiệu lực đối với Việt Nam từ ngày 01/01/2022."
+},
+{
+q:"[2000–nay] Việt Nam được bầu làm thành viên Hội đồng Nhân quyền Liên hợp quốc nhiệm kỳ 2023–2025 vào năm nào?",
+a:["2018","2020","2022","2024"],correct:2,
+explain:"Việt Nam được bầu vào Hội đồng Nhân quyền Liên hợp quốc nhiệm kỳ 2023–2025 vào tháng 10/2022."
+},
+{
+q:"[2000–nay] Việt Nam và Hoa Kỳ nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào tháng nào năm 2023?",
+a:["Tháng 3","Tháng 6","Tháng 9","Tháng 12"],correct:2,
+explain:"Hai nước nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 09/2023."
+},
+{
+q:"[2000–nay] Việt Nam và Nhật Bản nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2013","2016","2020","2023"],correct:3,
+explain:"Việt Nam và Nhật Bản nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 11/2023."
+},
+{
+q:"[2000–nay] Việt Nam và Australia nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2018","2020","2023","2024"],correct:3,
+explain:"Hai nước nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 03/2024."
+},
+{
+q:"[2000–nay] Việt Nam và Pháp nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2013","2018","2020","2024"],correct:3,
+explain:"Việt Nam và Pháp nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 10/2024."
+},
+{
+q:"[2000–nay] Việt Nam và Malaysia nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2015","2019","2022","2024"],correct:3,
+explain:"Việt Nam và Malaysia nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 11/2024."
+},
+{
+q:"[2000–nay] Việt Nam và Indonesia nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2016","2020","2023","2025"],correct:3,
+explain:"Việt Nam và Indonesia nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 03/2025."
+},
+{
+q:"[2000–nay] Việt Nam và New Zealand nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2015","2019","2022","2025"],correct:3,
+explain:"Việt Nam và New Zealand nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 02/2025."
+},
+{
+q:"[2000–nay] Việt Nam và Singapore nâng cấp quan hệ lên Đối tác chiến lược toàn diện vào năm nào?",
+a:["2015","2018","2023","2025"],correct:3,
+explain:"Việt Nam và Singapore nâng cấp quan hệ lên Đối tác chiến lược toàn diện tháng 03/2025."
+},
+
+{
+q:"[Tổng hợp – vận dụng] Vì sao Việt Nam chủ trương đa phương hóa, đa dạng hóa quan hệ quốc tế?",
+a:["Để phụ thuộc vào một đối tác","Để mở rộng hợp tác, tranh thủ nguồn lực và giữ vững độc lập tự chủ","Để hạn chế giao lưu quốc tế","Để thay thế toàn bộ quan hệ song phương"],correct:1,
+explain:"Đa phương hóa, đa dạng hóa giúp Việt Nam mở rộng đối tác, tranh thủ nguồn lực và tăng khả năng tự chủ."
+},
+{
+q:"[Tổng hợp – vận dụng] Điểm chung trong ý nghĩa của việc Việt Nam gia nhập Liên hợp quốc, ASEAN và WTO là gì?",
+a:["Đều là tổ chức quân sự","Đều góp phần mở rộng hội nhập và nâng cao vị thế quốc tế của Việt Nam","Đều được thành lập tại Việt Nam","Đều chỉ hoạt động trong lĩnh vực văn hóa"],correct:1,
+explain:"Các sự kiện thể hiện quá trình Việt Nam tham gia sâu hơn vào các cơ chế hợp tác quốc tế và khu vực."
+},
+{
+q:"[Tổng hợp – vận dụng] Việc kết hợp đấu tranh quân sự, chính trị và ngoại giao trong kháng chiến chống Mỹ thể hiện điều gì?",
+a:["Sự phối hợp giữa các mặt trận đấu tranh","Ngoại giao không có vai trò","Chỉ quân sự quyết định mọi vấn đề","Chính trị và ngoại giao tách rời nhau"],correct:0,
+explain:"Ba mặt trận phối hợp chặt chẽ, tạo sức mạnh tổng hợp trong cuộc đấu tranh."
+},
+{
+q:"[Tổng hợp – vận dụng] Sự kiện nào thể hiện rõ bước chuyển từ mở rộng quan hệ khu vực sang hội nhập kinh tế toàn cầu?",
+a:["Ký Hiệp định Sơ bộ năm 1946","Gia nhập WTO năm 2007","Ký Hiệp định Genève năm 1954","Thiết lập quan hệ với Lào năm 1962"],correct:1,
+explain:"Gia nhập WTO năm 2007 đánh dấu bước hội nhập sâu hơn của Việt Nam vào hệ thống thương mại toàn cầu."
+},
+{
+q:"[Tổng hợp – vận dụng] Vì sao việc gia nhập ASEAN năm 1995 được xem là dấu mốc quan trọng?",
+a:["Đưa Việt Nam tham gia sâu hơn vào hợp tác khu vực Đông Nam Á","Làm Việt Nam rút khỏi Liên hợp quốc","Chấm dứt quan hệ với các nước ngoài khu vực","Thay thế chính sách Đổi mới"],correct:0,
+explain:"Gia nhập ASEAN mở rộng môi trường hợp tác khu vực và tạo điều kiện thuận lợi cho hội nhập."
+},
+{
+q:"[Tổng hợp – vận dụng] Nếu một quốc gia tham gia nhiều hiệp định thương mại tự do, lợi ích đối ngoại và kinh tế có thể là gì?",
+a:["Mở rộng thị trường và tăng cơ hội hợp tác","Tự động xóa bỏ mọi khó khăn kinh tế","Không cần nâng cao năng lực cạnh tranh","Chấm dứt quan hệ ngoại giao song phương"],correct:0,
+explain:"Các hiệp định thương mại tự do có thể mở rộng thị trường, tạo cơ hội hợp tác và thu hút đầu tư."
+},
+{
+q:"[Tổng hợp – vận dụng] Điểm khác biệt cơ bản giữa Hiệp định Genève năm 1954 và Hiệp định Paris năm 1973 là gì?",
+a:["Genève liên quan đến Đông Dương năm 1954, Paris tập trung vào việc chấm dứt chiến tranh và lập lại hòa bình ở Việt Nam năm 1973","Cả hai đều là hiệp định gia nhập ASEAN","Paris được ký trước Genève","Genève chỉ liên quan đến thương mại"],correct:0,
+explain:"Hai hiệp định thuộc hai bối cảnh lịch sử khác nhau: Genève năm 1954 và Paris năm 1973."
+},
+{
+q:"[Tổng hợp – vận dụng] Bài học quan trọng từ việc bình thường hóa quan hệ Việt Nam – Hoa Kỳ năm 1995 là gì?",
+a:["Quan hệ quốc tế không thể thay đổi","Đối thoại và hợp tác có thể góp phần vượt qua khác biệt lịch sử","Chỉ có đối đầu mới giải quyết được bất đồng","Hợp tác quốc tế không cần lợi ích chung"],correct:1,
+explain:"Quá trình bình thường hóa cho thấy vai trò của đối thoại, thiện chí và lợi ích chung."
+},
+{
+q:"[Tổng hợp – vận dụng] Việc Việt Nam đảm nhiệm vai trò Chủ tịch ASEAN năm 2020 thể hiện điều gì?",
+a:["Việt Nam tham gia chủ động hơn vào các cơ chế khu vực","Việt Nam rút khỏi ASEAN","Việt Nam chấm dứt hợp tác với các nước thành viên","Việt Nam không còn tham gia Liên hợp quốc"],correct:0,
+explain:"Vai trò Chủ tịch ASEAN thể hiện trách nhiệm và sự chủ động của Việt Nam trong hợp tác khu vực."
+},
+{
+q:"[Tổng hợp – vận dụng] Trong đường lối đối ngoại, nguyên tắc độc lập, tự chủ có ý nghĩa gì?",
+a:["Không hợp tác với bất kỳ quốc gia nào","Tự quyết định chính sách đối ngoại trên cơ sở lợi ích quốc gia, dân tộc","Phụ thuộc hoàn toàn vào đối tác lớn","Từ chối tham gia tổ chức quốc tế"],correct:1,
+explain:"Độc lập, tự chủ bảo đảm Việt Nam chủ động quyết định đường lối đối ngoại theo lợi ích quốc gia, dân tộc."
+},
+{
+q:"[Tổng hợp – vận dụng] Việc tham gia Liên hợp quốc và Hội đồng Nhân quyền thể hiện định hướng nào của Việt Nam?",
+a:["Tham gia các cơ chế đa phương và đóng góp vào công việc chung","Chỉ tập trung quan hệ với một nước","Từ bỏ hợp tác quốc tế","Tham gia liên minh quân sự"],correct:0,
+explain:"Việt Nam chủ động tham gia các cơ chế đa phương, đóng góp vào hòa bình, hợp tác và các vấn đề quốc tế."
+},
+{
+q:"[Tổng hợp – vận dụng] Khi đánh giá một sự kiện ngoại giao, yếu tố nào cần được xem xét đầy đủ nhất?",
+a:["Chỉ ngày tháng diễn ra","Bối cảnh, chủ thể, nội dung và tác động của sự kiện","Chỉ tên quốc gia tham gia","Chỉ hình thức tổ chức"],correct:1,
+explain:"Đánh giá lịch sử cần đặt sự kiện trong bối cảnh và xem xét nội dung, chủ thể, kết quả, tác động."
+},
+{
+q:"[Tổng hợp – vận dụng] Việc nâng cấp quan hệ với nhiều đối tác lên Đối tác chiến lược toàn diện phản ánh xu hướng nào?",
+a:["Thu hẹp quan hệ đối ngoại","Mở rộng và làm sâu sắc quan hệ hợp tác với các đối tác","Chấm dứt hợp tác kinh tế","Thay thế chủ quyền quốc gia"],correct:1,
+explain:"Việc nâng cấp khuôn khổ quan hệ phản ánh sự phát triển và làm sâu sắc hợp tác trên nhiều lĩnh vực."
+},
+{
+q:"[Tổng hợp – vận dụng] Tại sao ngoại giao kinh tế ngày càng quan trọng đối với Việt Nam?",
+a:["Vì giúp kết nối thị trường, thu hút đầu tư và hỗ trợ phát triển","Vì thay thế toàn bộ chính sách kinh tế trong nước","Vì không cần hợp tác quốc tế","Vì chỉ phục vụ hoạt động quân sự"],correct:0,
+explain:"Ngoại giao kinh tế góp phần mở rộng thị trường, thu hút nguồn lực và tạo điều kiện cho phát triển."
+},
+{
+q:"[Tổng hợp – vận dụng] Nhìn toàn bộ tiến trình 1945 đến nay, xu hướng nổi bật trong đối ngoại Việt Nam là gì?",
+a:["Từ khép kín sang chủ động hội nhập quốc tế ngày càng sâu rộng","Từ hợp tác sang cô lập hoàn toàn","Từ độc lập sang phụ thuộc tuyệt đối","Từ đa phương sang chỉ quan hệ song phương"],correct:0,
+explain:"Đối ngoại Việt Nam phát triển theo hướng độc lập, tự chủ, đa phương hóa, đa dạng hóa và chủ động hội nhập quốc tế."
 }
+
 ];
 
 let questionIndex=0;
