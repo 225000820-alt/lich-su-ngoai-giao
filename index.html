@@ -1594,13 +1594,18 @@ let activeQuestions = [];
 function startQuiz(period = "all") {
   alert("Hàm startQuiz đã hoạt động!");
 
-  if (period === "all") {
-    activeQuestions = questions;
-  } else {
-    activeQuestions = questions.filter(item =>
-      item.q.startsWith("[" + period + "]")
-    );
-  }
+ const normalizePeriod = value =>
+  String(value).replace(/[–—−]/g, "-").trim();
+
+if (period === "all") {
+  activeQuestions = questions;
+} else {
+  activeQuestions = questions.filter(item => {
+    const match = item.q.match(/^\[([^\]]+)\]/);
+    return match &&
+      normalizePeriod(match[1]) === normalizePeriod(period);
+  });
+}
   if (activeQuestions.length === 0) {
     alert("Chưa có câu hỏi thuộc giai đoạn này!");
     return;
