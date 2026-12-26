@@ -343,7 +343,79 @@ footer span {color:var(--gold)}
   .container {padding:40px 16px}
   .quiz-box {padding:18px}
 }
-</style>
+
+ <style>
+/* ================================
+   GIAO DIEN CHUNG
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* ================================
+   GIAO DIEN CHON GIAI DOAN
+================================ */
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 25px auto;
+  max-width: 900px;
+}
+
+.filter-row button {
+  background: linear-gradient(135deg, #142b50, #203f68);
+  color: #f5d27a;
+  border: 2px solid #c9a64b;
+  border-radius: 12px;
+  padding: 17px 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-row button:hover {
+  background: #c9a64b;
+  color: #10213b;
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* NUT TAT CA CAU HOI */
+
+.filter-row button:last-child {
+  background: linear-gradient(135deg, #a77b24, #e5c36b);
+  color: #10213b;
+  border-color: #f5d27a;
+}
+
+/* ================================
+   GIAO DIEN DIEN THOAI
+================================ */
+
+@media (max-width: 600px) {
+  .filter-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-row button {
+    font-size: 14px;
+    padding: 14px 8px;
+  }
+}
+</style> 
 </head>
 
 <body>
@@ -488,13 +560,20 @@ footer span {color:var(--gold)}
 
   <div class="quiz-box">
     <div id="quiz-start">
-      <h3>🎓 Sẵn sàng thử sức?</h3>
-      <p>
-        Bộ câu hỏi mẫu gồm 10 câu. Mỗi câu trả lời đúng
-        được cộng 10 điểm.
-      </p>
-      <button class="btn" onclick="startQuiz()">Bắt đầu trò chơi</button>
-    </div>
+      
+<h3>🎓 CHỌN GIAI ĐOẠN KIỂM TRA</h3>
+<p>Chọn giai đoạn lịch sử ngoại giao Việt Nam bạn muốn ôn tập.</p>
+
+<div class="filter-row">
+  <button onclick="startQuiz('1945–1954')">1945–1954</button>
+  <button onclick="startQuiz('1954–1975')">1954–1975</button>
+  <button onclick="startQuiz('1975–1986')">1975–1986</button>
+  <button onclick="startQuiz('1986–2000')">1986–2000</button>
+  <button onclick="startQuiz('2000–nay')">2000–nay</button>
+  <button onclick="startQuiz('Tổng hợp – vận dụng')">Tổng hợp – vận dụng</button>
+  <button onclick="startQuiz('all')">Tất cả câu hỏi</button>
+</div>
+
 
     <div id="quiz-play" style="display:none">
       <div>
@@ -537,22 +616,22 @@ footer span {color:var(--gold)}
     <div class="badge-item locked" id="badge-1">
       <span>📜</span>
       <b>Người tìm hiểu</b>
-      <small>Đạt 20 điểm</small>
+      <small>Đạt 20%</small>
     </div>
     <div class="badge-item locked" id="badge-2">
       <span>🌏</span>
       <b>Nhà khám phá</b>
-      <small>Đạt 50 điểm</small>
+      <small>Đạt 50% </small>
     </div>
     <div class="badge-item locked" id="badge-3">
       <span>🎖️</span>
       <b>Sứ giả triển vọng</b>
-      <small>Đạt 80 điểm</small>
+      <small>Đạt 80%</small>
     </div>
     <div class="badge-item locked" id="badge-4">
       <span>🏆</span>
       <b>Đại sứ tri thức</b>
-      <small>Đạt 100 điểm</small>
+      <small>Đạt 100%</small>
     </div>
   </div>
 </section>
@@ -1510,77 +1589,114 @@ let questionIndex=0;
 let score=0;
 let answered=false;
 
-function startQuiz() {
-  questionIndex=0;
-  score=0;
-  document.getElementById("quiz-start").style.display="none";
-  document.getElementById("quiz-result").style.display="none";
-  document.getElementById("quiz-play").style.display="block";
+function startQuiz() let activeQuestions = [];
+
+function startQuiz(period = "all") {
+  if (period === "all") {
+    activeQuestions = questions;
+  } else {
+    activeQuestions = questions.filter(item =>
+      item.q.startsWith("[" + period + "]")
+    );
+  }
+
+  if (activeQuestions.length === 0) {
+    alert("Chưa có câu hỏi thuộc giai đoạn này!");
+    return;
+  }
+
+  questionIndex = 0;
+  score = 0;
+
+  document.getElementById("quiz-start").style.display = "none";
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-play").style.display = "block";
+
   showQuestion();
+}
+  owQuestion();
 }
 
 function showQuestion() {
-  answered=false;
-  const q=questions[questionIndex];
+  answered = false;
 
-  document.getElementById("question-count").textContent=
-    "Câu "+(questionIndex+1)+"/"+questions.length;
+  const q = activeQuestions[questionIndex];
 
-  document.getElementById("current-score").textContent=score+" điểm";
+  document.getElementById("question-count").textContent =
+    "Câu " + (questionIndex + 1) + "/" + activeQuestions.length;
 
-  document.getElementById("progress-bar").style.width=
-    (questionIndex/questions.length*100)+"%";
+  document.getElementById("current-score").textContent =
+    score + " điểm";
 
-  document.getElementById("question").textContent=q.q;
+  document.getElementById("progress-bar").style.width =
+    ((questionIndex / activeQuestions.length) * 100) + "%";
 
-  document.getElementById("feedback").textContent="";
-  document.getElementById("next-button").style.display="none";
+  document.getElementById("question").textContent =
+    q.q.replace(/^\[[^\]]+\]\s*/, "");
 
-  const answers=document.getElementById("answers");
-  answers.innerHTML="";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next-button").style.display = "none";
 
-  q.a.forEach((answer,index)=>{
-    const button=document.createElement("button");
-    button.className="answer";
-    button.textContent=String.fromCharCode(65+index)+". "+answer;
-    button.addEventListener("click",()=>chooseAnswer(index,button));
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+
+    button.className = "answer";
+    button.textContent = String.fromCharCode(65 + index) + ". " + answer;
+
+    button.addEventListener("click", () => chooseAnswer(index, button));
+
     answers.appendChild(button);
   });
 }
 
-function chooseAnswer(index,button) {
-  if(answered) return;
-  answered=true;
+function chooseAnswer(index, button) {
+  if (answered) return;
 
-  const q=questions[questionIndex];
-  const buttons=document.querySelectorAll(".answer");
+  answered = true;
 
-  buttons.forEach((b,i)=>{
-    b.disabled=true;
-    if(i===q.correct) b.classList.add("correct");
+  const q = activeQuestions[questionIndex];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+
+    if (i === q.correct) {
+      b.classList.add("correct");
+    }
   });
 
-  if(index===q.correct) {
-    score+=10;
-    document.getElementById("feedback").textContent=
-      "Chính xác! +10 điểm. "+q.explain;
+  if (index === q.correct) {
+    score += 10;
+
+    document.getElementById("feedback").textContent =
+      "Chính xác! +10 điểm. " + q.explain;
   } else {
     button.classList.add("wrong");
-    document.getElementById("feedback").textContent=
-      "Chưa chính xác. "+q.explain;
+
+    document.getElementById("feedback").textContent =
+      "Chưa chính xác. " + q.explain;
   }
 
-  document.getElementById("current-score").textContent=score+" điểm";
-  document.getElementById("next-button").style.display="inline-block";
+  document.getElementById("current-score").textContent =
+    score + " điểm";
 
-  if(questionIndex===questions.length-1) {
-    document.getElementById("next-button").textContent="Xem kết quả";
+  document.getElementById("next-button").style.display =
+    "inline-block";
+
+  if (questionIndex === activeQuestions.length - 1) {
+    document.getElementById("next-button").textContent =
+      "Xem kết quả";
+  } else {
+    document.getElementById("next-button").textContent =
+      "Câu tiếp theo";
   }
 }
-
 function nextQuestion() {
-  questionIndex++;
-  if(questionIndex<questions.length) {
+  if (questionIndex < activeQuestions.length - 1) {
+    questionIndex++;
     showQuestion();
   } else {
     finishQuiz();
@@ -1590,47 +1706,52 @@ function nextQuestion() {
 /* ==========================
    4. ĐIỂM VÀ HUY HIỆU
 ========================== */
-
 function finishQuiz() {
-  document.getElementById("quiz-play").style.display="none";
-  document.getElementById("quiz-result").style.display="block";
-  document.getElementById("progress-bar").style.width="100%";
+  document.getElementById("quiz-play").style.display = "none";
+  document.getElementById("quiz-result").style.display = "block";
+  document.getElementById("progress-bar").style.width = "100%";
 
-  document.getElementById("result-score").textContent=
-    "Bạn đạt "+score+"/100 điểm.";
+  const maxScore = activeQuestions.length * 10;
+  const percent = maxScore > 0 ? score / maxScore : 0;
 
-  let level="Người mới tìm hiểu";
-  let message="Hãy tiếp tục khám phá lịch sử ngoại giao Việt Nam!";
+  document.getElementById("result-score").textContent =
+    "Bạn đạt " + score + "/" + maxScore + " điểm.";
 
-  if(score>=100) {
-    level="Đại sứ tri thức";
-    message="Xuất sắc! Bạn đã chinh phục toàn bộ câu hỏi.";
-  } else if(score>=80) {
-    level="Sứ giả triển vọng";
-    message="Rất tốt! Bạn có kiến thức lịch sử vững vàng.";
-  } else if(score>=50) {
-    level="Nhà khám phá";
-    message="Bạn đã có nền tảng kiến thức khá tốt.";
-  } else if(score>=20) {
-    level="Người tìm hiểu";
-    message="Bạn đã có những bước đầu khám phá lịch sử.";
+  let level = "Người mới tìm hiểu";
+  let message = "Hãy tiếp tục khám phá lịch sử ngoại giao Việt Nam!";
+
+  if (percent >= 1) {
+    level = "Đại sứ tri thức";
+    message = "Xuất sắc! Bạn đã trả lời đúng toàn bộ câu hỏi.";
+  } else if (percent >= 0.8) {
+    level = "Sứ giả triển vọng";
+    message = "Rất tốt! Bạn có kiến thức lịch sử vững vàng.";
+  } else if (percent >= 0.5) {
+    level = "Nhà khám phá";
+    message = "Bạn đã có nền tảng kiến thức khá tốt.";
+  } else if (percent >= 0.2) {
+    level = "Người tìm hiểu";
+    message = "Bạn đã có những bước đầu khám phá lịch sử.";
   }
 
-  document.getElementById("result-message").textContent=message;
-  document.getElementById("total-score").textContent=score;
-  document.getElementById("player-level").textContent=level;
+  document.getElementById("result-message").textContent = message;
+  document.getElementById("total-score").textContent = score;
+  document.getElementById("player-level").textContent = level;
 
-  document.getElementById("badge-1").classList.toggle("locked",score<20);
-  document.getElementById("badge-2").classList.toggle("locked",score<50);
-  document.getElementById("badge-3").classList.toggle("locked",score<80);
-  document.getElementById("badge-4").classList.toggle("locked",score<100);
+  document.getElementById("badge-1").classList.toggle("locked", percent < 0.2);
+  document.getElementById("badge-2").classList.toggle("locked", percent < 0.5);
+  document.getElementById("badge-3").classList.toggle("locked", percent < 0.8);
+  document.getElementById("badge-4").classList.toggle("locked", percent < 1);
 
-  document.getElementById("achievements").scrollIntoView({behavior:"smooth"});
+  document.getElementById("achievements").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 function restartQuiz() {
-  document.getElementById("quiz-result").style.display="none";
-  document.getElementById("quiz-start").style.display="block";
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-play").style.display = "none";
+  document.getElementById("quiz-start").style.display = "block";
 }
 </script>
 
