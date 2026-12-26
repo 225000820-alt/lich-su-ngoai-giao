@@ -1,1049 +1,1090 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sứ giả ngoại giao | Việt Nam 1945–nay</title>
+<title>Sứ giả ngoại giao Việt Nam</title>
+
 <style>
 :root {
-  --navy:#101d35;
-  --blue:#19365b;
-  --gold:#e8b95e;
-  --cream:#f5f2eb;
-  --white:#ffffff;
-  --muted:#aab6c8;
+  --navy:#102544;
+  --blue:#1d416c;
+  --gold:#d8ad52;
+  --cream:#f5f2e9;
+  --white:#fff;
+  --text:#24344b;
+  --muted:#69788c;
+  --green:#287a58;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
   font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:var(--navy);
+  color:var(--text);
+  background:#f5f7fa;
+  line-height:1.6;
 }
-header{
-  background:rgba(16,29,53,.97);
+header {
+  background:var(--navy);
   color:white;
-  padding:17px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  padding:16px 5%;
   position:sticky;
   top:0;
-  z-index:10;
-  box-shadow:0 3px 20px #0002;
+  z-index:100;
+  box-shadow:0 3px 12px #0002;
 }
-.logo{font-weight:800;font-size:19px;color:var(--gold)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--gold)}
-.hero{
-  background:linear-gradient(120deg,#101d35,#193d63 70%,#315878);
-  color:white;
-  padding:85px 8%;
-  min-height:470px;
+.nav {
+  max-width:1200px;
+  margin:auto;
   display:flex;
+  justify-content:space-between;
   align-items:center;
-  position:relative;
-  overflow:hidden;
+  flex-wrap:wrap;
+  gap:12px;
 }
-.hero:after{
-  content:"✦";
-  position:absolute;
-  right:9%;
-  top:15%;
-  font-size:220px;
-  color:#e8b95e18;
-}
-.hero-content{max-width:720px;position:relative;z-index:1}
-.tag{
+.logo {
+  font-weight:bold;
   color:var(--gold);
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:bold;
+  font-size:19px;
 }
-h1{font-size:clamp(38px,6vw,66px);line-height:1.1;margin:22px 0}
-.hero p{font-size:17px;line-height:1.8;color:#d4deea;max-width:650px}
-.btn{
-  display:inline-block;
-  padding:14px 23px;
-  border-radius:7px;
-  background:var(--gold);
-  color:#17243a;
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+nav a {
+  color:white;
   text-decoration:none;
-  font-weight:bold;
-  border:0;
-  cursor:pointer;
-  margin-top:25px;
+  font-size:14px;
 }
-.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
-section{padding:70px 8%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title span{color:#b17e2c;font-size:12px;letter-spacing:3px;font-weight:bold}
-.section-title h2{font-size:32px;margin:12px 0}
-.section-title p{color:#69768a;line-height:1.7}
-.stats{
+nav a:hover {color:var(--gold)}
+.hero {
+  background:linear-gradient(120deg,#102544,#244c78);
+  color:white;
+  text-align:center;
+  padding:90px 20px;
+}
+.hero h1 {
+  font-size:clamp(30px,5vw,48px);
+  margin:0 0 15px;
+  color:#f0cd7e;
+}
+.hero p {
+  max-width:750px;
+  margin:0 auto 25px;
+  font-size:17px;
+}
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:8px;
+  padding:12px 22px;
+  background:var(--gold);
+  color:#172b45;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+}
+.btn:hover {filter:brightness(.94)}
+.btn-blue {
+  background:var(--navy);
+  color:white;
+}
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:55px 20px;
+}
+.section-title {
+  text-align:center;
+  color:var(--navy);
+  font-size:29px;
+  margin:0 0 10px;
+}
+.section-desc {
+  text-align:center;
+  color:var(--muted);
+  max-width:750px;
+  margin:0 auto 30px;
+}
+.stats {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
   gap:15px;
   margin-top:-35px;
   position:relative;
-  z-index:2;
-  padding:0 8%;
+  padding:0 20px;
 }
-.stat{
+.stat {
   background:white;
-  padding:23px;
+  padding:20px;
   border-radius:12px;
   text-align:center;
-  box-shadow:0 8px 25px #14233a12;
+  box-shadow:0 4px 18px #0000000c;
 }
-.stat strong{display:block;font-size:27px;color:#b17e2c}
-.stat p{font-size:13px;color:#69768a;margin-top:7px}
-.dark{background:var(--navy);color:white}
-.dark .section-title p{color:var(--muted)}
-.timeline{
-  max-width:850px;
-  margin:auto;
-  border-left:2px solid var(--gold);
-  padding-left:30px;
+.stat strong {
+  display:block;
+  color:var(--blue);
+  font-size:27px;
 }
-.event{
-  position:relative;
-  background:#1b2d49;
-  padding:22px;
-  border-radius:10px;
-  margin-bottom:20px;
-}
-.event:before{
-  content:"";
-  position:absolute;
-  left:-38px;
-  top:25px;
-  width:14px;height:14px;
-  background:var(--gold);
-  border-radius:50%;
-}
-.event .year{color:var(--gold);font-weight:bold;font-size:21px}
-.event h3{margin:9px 0}
-.event p{color:#bdc9d9;line-height:1.7;font-size:14px}
-.cards{
+.stat span {color:var(--muted);font-size:14px}
+.card-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
   gap:18px;
 }
-.card{
+.card {
   background:white;
-  padding:25px;
-  border-radius:13px;
-  border:1px solid #e8e3d8;
-  transition:.25s;
+  border:1px solid #e0e6ee;
+  border-radius:12px;
+  padding:22px;
+  box-shadow:0 3px 12px #00000008;
 }
-.card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #17243a15}
-.card .symbol{font-size:35px}
-.card h3{margin:15px 0 9px}
-.card p{font-size:14px;line-height:1.7;color:#657188}
-.quiz-wrap{
-  max-width:760px;
+.card h3 {color:var(--blue);margin-top:0}
+.card p {color:#56657a}
+.profile-card {
+  cursor:pointer;
+  transition:.2s;
+}
+.profile-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+.country-symbol {
+  font-size:32px;
+  margin-bottom:8px;
+}
+.search {
+  display:block;
+  width:100%;
+  max-width:520px;
+  margin:0 auto 25px;
+  padding:14px;
+  border:1px solid #ccd5e0;
+  border-radius:9px;
+  font-size:16px;
+}
+.detail {
+  display:none;
+  margin-top:25px;
+  padding:25px;
+  border-left:5px solid var(--gold);
+  background:white;
+  border-radius:10px;
+}
+.detail h3 {color:var(--navy)}
+.timeline {
+  position:relative;
+  max-width:850px;
+  margin:35px auto;
+}
+.timeline:before {
+  content:"";
+  position:absolute;
+  left:25px;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:var(--gold);
+}
+.time-item {
+  position:relative;
+  padding:0 0 25px 65px;
+}
+.time-dot {
+  position:absolute;
+  left:16px;
+  top:5px;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  background:var(--gold);
+  border:4px solid white;
+  box-shadow:0 0 0 2px var(--gold);
+}
+.time-content {
+  background:white;
+  padding:18px;
+  border-radius:10px;
+  box-shadow:0 3px 12px #00000009;
+}
+.time-content h3 {
+  color:var(--blue);
+  margin:0 0 5px;
+}
+.year {
+  font-weight:bold;
+  color:#a47725;
+}
+.filter-row {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:20px 0;
+}
+.filter-btn {
+  border:1px solid #ccd5e0;
+  padding:8px 14px;
+  border-radius:20px;
+  background:white;
+  cursor:pointer;
+}
+.filter-btn.active {
+  background:var(--navy);
+  color:white;
+}
+.quiz-box {
+  max-width:800px;
   margin:auto;
   background:white;
-  padding:30px;
-  border-radius:15px;
-  color:var(--navy);
+  padding:28px;
+  border-radius:14px;
+  box-shadow:0 4px 18px #0000000d;
 }
-.quiz-top{display:flex;justify-content:space-between;color:#9a762e;font-weight:bold;font-size:13px}
-#question{font-size:21px;line-height:1.5;margin:25px 0}
-.answers{display:grid;gap:12px}
-.answer{
-  padding:15px;
+.quiz-progress {
+  height:9px;
+  background:#e7ebf1;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0 25px;
+}
+.quiz-progress div {
+  height:100%;
+  background:var(--gold);
+  width:0%;
+  transition:.3s;
+}
+#question {color:var(--navy)}
+.answers {
+  display:grid;
+  gap:12px;
+  margin:20px 0;
+}
+.answer {
   text-align:left;
-  background:#f4f5f7;
-  border:1px solid #dce1e9;
+  padding:14px;
+  border:1px solid #d7dfe8;
   border-radius:8px;
+  background:white;
   cursor:pointer;
   font-size:15px;
 }
-.answer:hover{border-color:#b17e2c;background:#fff9eb}
-.answer.correct{background:#e2f4e7;border-color:#329452}
-.answer.wrong{background:#fae7e7;border-color:#c54b4b}
-#feedback{margin-top:18px;line-height:1.6;font-size:14px}
-#next{display:none}
-#score{color:var(--gold);font-weight:bold}
-footer{
-  background:#0b1425;
-  color:#aebbd0;
-  text-align:center;
-  padding:30px 8%;
-  font-size:13px;
-  line-height:1.8;
+.answer:hover {border-color:var(--gold)}
+.answer:disabled {cursor:default;opacity:1}
+.answer.correct {
+  background:#e4f5eb;
+  border-color:var(--green);
 }
-footer strong{color:var(--gold)}
-@media(max-width:650px){
-  header{align-items:flex-start;flex-direction:column}
-  nav{gap:12px}
-  .hero{padding:65px 7%}
-  section{padding:55px 7%}
-  .quiz-wrap{padding:20px}
+.answer.wrong {
+  background:#fff0ee;
+  border-color:#c45b4e;
+}
+.feedback {
+  min-height:45px;
+  font-weight:bold;
+}
+.result {
+  display:none;
+  text-align:center;
+  padding:20px;
+}
+.result h3 {color:var(--blue)}
+.score-panel {
+  background:var(--navy);
+  color:white;
+  padding:28px;
+  border-radius:12px;
+  text-align:center;
+}
+.score-panel strong {
+  display:block;
+  color:var(--gold);
+  font-size:36px;
+}
+.badge-list {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+.badge-item {
+  background:white;
+  border:1px solid #e0e6ee;
+  border-radius:10px;
+  padding:15px;
+  text-align:center;
+  min-width:135px;
+}
+.badge-item span {font-size:30px;display:block}
+.badge-item.locked {opacity:.4;filter:grayscale(1)}
+footer {
+  text-align:center;
+  padding:30px 20px;
+  background:var(--navy);
+  color:white;
+}
+footer span {color:var(--gold)}
+#map-placeholder {
+  background:#e9eef5;
+  border:2px dashed #9cacc0;
+  border-radius:12px;
+  padding:45px 20px;
+  text-align:center;
+}
+@media(max-width:650px) {
+  header {position:relative}
+  .nav {justify-content:center}
+  nav {justify-content:center}
+  .hero {padding:65px 18px}
+  .container {padding:40px 16px}
+  .quiz-box {padding:18px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">✦ SỨ GIẢ NGOẠI GIAO</div>
-  <nav>
-    <a href="#home">Trang chủ</a>
-    <a href="#timeline">Dòng thời gian</a>
-    <a href="#relations">Quan hệ quốc tế</a>
-    <a href="#quiz">Thử thách</a>
-  </nav>
+  <div class="nav">
+    <div class="logo">SỨ GIẢ NGOẠI GIAO</div>
+    <nav>
+      <a href="#home">Trang chủ</a>
+      <a href="#profiles">Hồ sơ quốc gia</a>
+      <a href="#timeline">Dòng thời gian</a>
+      <a href="#quiz">Trò chơi</a>
+      <a href="#achievements">Thành tích</a>
+    </nav>
+  </div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">HÀNH TRÌNH LỊCH SỬ • 1945 – NAY</div>
-    <h1>Hành trình<br>ngoại giao Việt Nam</h1>
-    <p>
-      Khám phá những dấu mốc ngoại giao quan trọng,
-      gặp gỡ các quốc gia, giải mã những sự kiện lịch sử
-      và tìm hiểu hành trình Việt Nam hội nhập với thế giới.
-    </p>
-    <a class="btn" href="#timeline">BẮT ĐẦU KHÁM PHÁ →</a>
-  </div>
+  <h1>HÀNH TRÌNH NGOẠI GIAO VIỆT NAM</h1>
+  <p>
+    Khám phá chặng đường ngoại giao Việt Nam từ năm 1945
+    đến nay thông qua những sự kiện, dấu mốc và trò chơi
+    tương tác lịch sử.
+  </p>
+  <a class="btn" href="#profiles">Bắt đầu khám phá</a>
 </section>
 
 <div class="stats">
-  <div class="stat"><strong>1945</strong><p>Khởi đầu hành trình</p></div>
-  <div class="stat"><strong>80 năm</strong><p>Phát triển ngoại giao</p></div>
-  <div class="stat"><strong>7</strong><p>Giai đoạn lịch sử</p></div>
-  <div class="stat"><strong>∞</strong><p>Khám phá và học hỏi</p></div>
+  <div class="stat">
+    <strong>1945</strong>
+    <span>Mốc khởi đầu</span>
+  </div>
+  <div class="stat">
+    <strong>1945–nay</strong>
+    <span>Phạm vi lịch sử</span>
+  </div>
+  <div class="stat">
+    <strong>10</strong>
+    <span>Câu hỏi mẫu</span>
+  </div>
+  <div class="stat">
+    <strong>5</strong>
+    <span>Chức năng học tập</span>
+  </div>
 </div>
 
-<section class="dark" id="timeline">
-  <div class="section-title">
-    <span>CHẶNG ĐƯỜNG LỊCH SỬ</span>
-    <h2>Dòng thời gian ngoại giao</h2>
-    <p>Những dấu mốc quan trọng trong hành trình đối ngoại Việt Nam.</p>
-  </div>
-  <div class="timeline">
-    <div class="event">
-      <div class="year">1945 – 1946</div>
-      <h3>Đặt nền móng ngoại giao Việt Nam</h3>
-      <p>Nước Việt Nam Dân chủ Cộng hòa ra đời. Hoạt động đối ngoại tập trung bảo vệ nền độc lập và tranh thủ sự ủng hộ quốc tế. Hiệp định Sơ bộ được ký ngày 6/3/1946.</p>
+<section class="container" id="introduction">
+  <h2 class="section-title">GIỚI THIỆU SẢN PHẨM</h2>
+  <p class="section-desc">
+    Website giúp người học tìm hiểu quá trình hình thành,
+    phát triển và mở rộng quan hệ đối ngoại của Việt Nam
+    trong thời kỳ hiện đại.
+  </p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>01. Khám phá</h3>
+      <p>Tìm hiểu quan hệ ngoại giao Việt Nam với các quốc gia.</p>
     </div>
-    <div class="event">
-      <div class="year">1946 – 1954</div>
-      <h3>Ngoại giao trong kháng chiến chống Pháp</h3>
-      <p>Việt Nam mở rộng quan hệ quốc tế. Năm 1950, Trung Quốc và Liên Xô lần lượt thiết lập quan hệ ngoại giao với Việt Nam Dân chủ Cộng hòa. Hội nghị Giơ-ne-vơ diễn ra năm 1954.</p>
+    <div class="card">
+      <h3>02. Tìm hiểu</h3>
+      <p>Khám phá những sự kiện và dấu mốc lịch sử quan trọng.</p>
     </div>
-    <div class="event">
-      <div class="year">1954 – 1975</div>
-      <h3>Đấu tranh ngoại giao vì thống nhất đất nước</h3>
-      <p>Ngoại giao phối hợp với đấu tranh quân sự và chính trị. Hiệp định Paris được ký ngày 27/1/1973.</p>
+    <div class="card">
+      <h3>03. Thử thách</h3>
+      <p>Kiểm tra kiến thức bằng các câu hỏi trắc nghiệm.</p>
     </div>
-    <div class="event">
-      <div class="year">1975 – 1986</div>
-      <h3>Thống nhất và bảo vệ Tổ quốc</h3>
-      <p>Việt Nam mở rộng quan hệ quốc tế, gia nhập Liên hợp quốc ngày 20/9/1977.</p>
-    </div>
-    <div class="event">
-      <div class="year">1986 – 1995</div>
-      <h3>Đổi mới tư duy đối ngoại</h3>
-      <p>Việt Nam thúc đẩy mở rộng quan hệ. Bình thường hóa quan hệ với Trung Quốc năm 1991 và Hoa Kỳ năm 1995; gia nhập ASEAN ngày 28/7/1995.</p>
-    </div>
-    <div class="event">
-      <div class="year">1995 – 2010</div>
-      <h3>Đa phương hóa và hội nhập</h3>
-      <p>Việt Nam gia nhập APEC năm 1998, WTO ngày 11/1/2007 và tham gia ngày càng sâu vào các cơ chế quốc tế.</p>
-    </div>
-    <div class="event">
-      <div class="year">2011 – nay</div>
-      <h3>Hội nhập quốc tế toàn diện</h3>
-      <p>Việt Nam tăng cường hợp tác đa phương, tham gia gìn giữ hòa bình Liên hợp quốc và mở rộng quan hệ đối tác với nhiều quốc gia.</p>
+    <div class="card">
+      <h3>04. Chinh phục</h3>
+      <p>Tích lũy điểm và mở khóa các danh hiệu Sứ giả.</p>
     </div>
   </div>
 </section>
 
-<section id="relations">
-  <div class="section-title">
-    <span>KHÔNG GIAN QUỐC TẾ</span>
-    <h2>Những cánh cửa ngoại giao</h2>
-    <p>Khám phá một số mối quan hệ quốc tế tiêu biểu của Việt Nam.</p>
+<section class="container" id="map-section">
+  <h2 class="section-title">BẢN ĐỒ NGOẠI GIAO VIỆT NAM</h2>
+  <p class="section-desc">
+    Khu vực bản đồ tương tác sẽ được hoàn thiện ở phiên bản tiếp theo.
+  </p>
+  <div id="map-placeholder">
+    <div style="font-size:45px">🌏</div>
+    <h3>BẢN ĐỒ ĐANG ĐƯỢC HOÀN THIỆN</h3>
+    <p>
+      Chức năng bản đồ sẽ được tích hợp sau.
+      Trong thời gian này, bạn có thể sử dụng hồ sơ quốc gia
+      và dòng thời gian bên dưới.
+    </p>
   </div>
-  <div class="cards">
-    <div class="card">
-      <div class="symbol">🇨🇳</div>
-      <h3>Việt Nam – Trung Quốc</h3>
-      <p>Thiết lập quan hệ ngoại giao ngày 18/1/1950. Hai nước bình thường hóa quan hệ năm 1991.</p>
+</section>
+
+<section class="container" id="profiles">
+  <h2 class="section-title">HỒ SƠ QUAN HỆ NGOẠI GIAO</h2>
+  <p class="section-desc">
+    Chọn một quốc gia để tìm hiểu quá trình phát triển
+    quan hệ ngoại giao với Việt Nam.
+  </p>
+
+  <input
+    class="search"
+    id="profile-search"
+    type="search"
+    placeholder="🔎 Tìm kiếm quốc gia..."
+  >
+
+  <div class="card-grid" id="profile-list"></div>
+
+  <div class="detail" id="profile-detail">
+    <h3 id="profile-name"></h3>
+    <p><b>Ngày thiết lập quan hệ:</b> <span id="profile-date"></span></p>
+    <p><b>Khái quát:</b> <span id="profile-overview"></span></p>
+    <h4>Dấu mốc tiêu biểu</h4>
+    <ul id="profile-events"></ul>
+    <button class="btn btn-blue" onclick="closeProfile()">Đóng hồ sơ</button>
+  </div>
+</section>
+
+<section class="container" id="timeline">
+  <h2 class="section-title">DÒNG THỜI GIAN NGOẠI GIAO</h2>
+  <p class="section-desc">
+    Những dấu mốc tiêu biểu trong tiến trình ngoại giao
+    Việt Nam từ năm 1945 đến nay.
+  </p>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterTimeline('all',this)">Tất cả</button>
+    <button class="filter-btn" onclick="filterTimeline('1945',this)">1945–1954</button>
+    <button class="filter-btn" onclick="filterTimeline('1954',this)">1954–1975</button>
+    <button class="filter-btn" onclick="filterTimeline('1975',this)">1975–1986</button>
+    <button class="filter-btn" onclick="filterTimeline('1986',this)">1986–nay</button>
+  </div>
+
+  <div class="timeline" id="timeline-list"></div>
+</section>
+
+<section class="container" id="quiz">
+  <h2 class="section-title">THỬ THÁCH SỨ GIẢ NGOẠI GIAO</h2>
+  <p class="section-desc">
+    Trả lời các câu hỏi để kiểm tra kiến thức lịch sử
+    ngoại giao Việt Nam.
+  </p>
+
+  <div class="quiz-box">
+    <div id="quiz-start">
+      <h3>🎓 Sẵn sàng thử sức?</h3>
+      <p>
+        Bộ câu hỏi mẫu gồm 10 câu. Mỗi câu trả lời đúng
+        được cộng 10 điểm.
+      </p>
+      <button class="btn" onclick="startQuiz()">Bắt đầu trò chơi</button>
     </div>
-    <div class="card">
-      <div class="symbol">🇷🇺</div>
-      <h3>Việt Nam – Liên Xô / Nga</h3>
-      <p>Liên Xô thiết lập quan hệ ngoại giao với Việt Nam ngày 30/1/1950. Việt Nam và Nga xác lập quan hệ đối tác chiến lược năm 2001.</p>
+
+    <div id="quiz-play" style="display:none">
+      <div>
+        <b id="question-count">Câu 1/10</b>
+        <span style="float:right" id="current-score">0 điểm</span>
+      </div>
+      <div class="quiz-progress">
+        <div id="progress-bar"></div>
+      </div>
+      <h3 id="question"></h3>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn" id="next-button" style="display:none" onclick="nextQuestion()">
+        Câu tiếp theo
+      </button>
     </div>
-    <div class="card">
-      <div class="symbol">🇺🇸</div>
-      <h3>Việt Nam – Hoa Kỳ</h3>
-      <p>Bình thường hóa quan hệ ngoại giao ngày 11/7/1995. Nâng cấp lên Đối tác chiến lược toàn diện tháng 9/2023.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">🇯🇵</div>
-      <h3>Việt Nam – Nhật Bản</h3>
-      <p>Thiết lập quan hệ ngoại giao ngày 21/9/1973. Nâng cấp lên Đối tác chiến lược toàn diện năm 2023.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">🇮🇳</div>
-      <h3>Việt Nam – Ấn Độ</h3>
-      <p>Thiết lập quan hệ ngoại giao ngày 7/1/1972. Quan hệ được nâng cấp qua nhiều giai đoạn hợp tác.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">🇦🇺</div>
-      <h3>Việt Nam – Australia</h3>
-      <p>Thiết lập quan hệ ngoại giao ngày 26/2/1973. Nâng cấp lên Đối tác chiến lược toàn diện tháng 3/2024.</p>
+
+    <div class="result" id="quiz-result">
+      <h2>🏆 HOÀN THÀNH THỬ THÁCH!</h2>
+      <h3 id="result-message"></h3>
+      <p id="result-score"></p>
+      <button class="btn" onclick="restartQuiz()">Chơi lại</button>
     </div>
   </div>
 </section>
 
-<section class="dark" id="quiz">
-  <div class="section-title">
-    <span>THỬ THÁCH KIẾN THỨC</span>
-    <h2>Giải mã lịch sử ngoại giao</h2>
-    <p>Trả lời câu hỏi để chứng minh bản lĩnh của một Sứ giả ngoại giao.</p>
+<section class="container" id="achievements">
+  <h2 class="section-title">THÀNH TÍCH SỨ GIẢ</h2>
+  <p class="section-desc">
+    Điểm số và danh hiệu được cập nhật sau mỗi lượt chơi.
+  </p>
+
+  <div class="score-panel">
+    <div>TỔNG ĐIỂM LƯỢT CHƠI GẦN NHẤT</div>
+    <strong id="total-score">0</strong>
+    <div id="player-level">Người mới tìm hiểu</div>
   </div>
-  <div class="quiz-wrap">
-    <div class="quiz-top">
-      <span id="progress">CÂU 1 / 8</span>
-      <span>ĐIỂM: <span id="score">0</span></span>
+
+  <div class="badge-list">
+    <div class="badge-item locked" id="badge-1">
+      <span>📜</span>
+      <b>Người tìm hiểu</b>
+      <small>Đạt 20 điểm</small>
     </div>
-    <h3 id="question">Việt Nam chính thức gia nhập ASEAN vào ngày nào?</h3>
-    <div class="answers" id="answers"></div>
-    <div id="feedback"></div>
-    <button class="btn" id="next">CÂU TIẾP THEO →</button>
+    <div class="badge-item locked" id="badge-2">
+      <span>🌏</span>
+      <b>Nhà khám phá</b>
+      <small>Đạt 50 điểm</small>
+    </div>
+    <div class="badge-item locked" id="badge-3">
+      <span>🎖️</span>
+      <b>Sứ giả triển vọng</b>
+      <small>Đạt 80 điểm</small>
+    </div>
+    <div class="badge-item locked" id="badge-4">
+      <span>🏆</span>
+      <b>Đại sứ tri thức</b>
+      <small>Đạt 100 điểm</small>
+    </div>
   </div>
 </section>
+
+<section class="container" id="sources">
+  <h2 class="section-title">TÀI LIỆU THAM KHẢO</h2>
+  <div class="card">
+    <p>1. Bộ Ngoại giao Việt Nam: Cổng thông tin điện tử chính thức.</p>
+    <p>2. Các văn kiện ngoại giao và tuyên bố chung Việt Nam – các nước.</p>
+    <p>3. Các tài liệu lịch sử Việt Nam hiện đại và lịch sử quan hệ quốc tế.</p>
+    <p>
+      <b>Tra cứu:</b>
+      <a href="https://mofa.gov.vn/" target="_blank" rel="noopener">
+        Bộ Ngoại giao Việt Nam
+      </a>
+    </p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <strong>SỨ GIẢ NGOẠI GIAO</strong><br>
-  Website trò chơi học tập Lịch sử ngoại giao Việt Nam 1945–nay.<br>
-  Sản phẩm giáo dục lịch sử tương tác.
-  <br>© 2026 • Học lịch sử qua trải nghiệm
+  <p><span>SỨ GIẢ NGOẠI GIAO VIỆT NAM</span></p>
+  <p>Khám phá lịch sử – Kết nối tri thức – Hội nhập tương lai</p>
+  <small>Sản phẩm học tập lịch sử tương tác</small>
 </footer>
 
 <script>
-const questions = [
+/* ==========================
+   1. DỮ LIỆU HỒ SƠ QUỐC GIA
+========================== */
+
+const profiles = [
 {
- q:"Việt Nam chính thức gia nhập ASEAN vào ngày nào?",
- a:["28/7/1995","20/9/1977","11/1/2007","27/1/1973"],
- c:0,
- e:"Ngày 28/7/1995, Việt Nam chính thức trở thành thành viên thứ 7 của ASEAN."
+name:"Trung Quốc",
+symbol:"🇨🇳",
+date:"18/01/1950",
+overview:"Việt Nam và Trung Quốc thiết lập quan hệ ngoại giao năm 1950. Quan hệ hai nước trải qua nhiều giai đoạn lịch sử.",
+events:[
+"Năm 1950: Thiết lập quan hệ ngoại giao.",
+"Năm 2008: Xác lập khuôn khổ Đối tác hợp tác chiến lược toàn diện."
+]
 },
 {
- q:"Hiệp định Paris về Việt Nam được ký vào thời gian nào?",
- a:["6/3/1946","20/7/1954","27/1/1973","30/4/1975"],
- c:2,
- e:"Hiệp định Paris được ký ngày 27/1/1973."
+name:"Liên bang Nga",
+symbol:"🇷🇺",
+date:"30/01/1950 (quan hệ với Liên Xô)",
+overview:"Quan hệ Việt Nam – Liên bang Nga được kế thừa từ quan hệ Việt Nam – Liên Xô.",
+events:[
+"Năm 1950: Việt Nam và Liên Xô thiết lập quan hệ ngoại giao.",
+"Năm 1994: Hai nước ký Hiệp ước về những nguyên tắc cơ bản của quan hệ hữu nghị.",
+"Năm 2012: Nâng cấp lên Đối tác chiến lược toàn diện."
+]
 },
 {
- q:"Việt Nam trở thành thành viên Liên hợp quốc năm nào?",
- a:["1950","1977","1986","1995"],
- c:1,
- e:"Ngày 20/9/1977, Việt Nam trở thành thành viên Liên hợp quốc."
+name:"Nhật Bản",
+symbol:"🇯🇵",
+date:"21/09/1973",
+overview:"Quan hệ Việt Nam – Nhật Bản phát triển trên các lĩnh vực chính trị, kinh tế, giáo dục và giao lưu nhân dân.",
+events:[
+"Năm 1973: Thiết lập quan hệ ngoại giao.",
+"Năm 2009: Thiết lập quan hệ Đối tác chiến lược.",
+"Năm 2023: Nâng cấp lên Đối tác chiến lược toàn diện."
+]
 },
 {
- q:"Nước nào thiết lập quan hệ ngoại giao với Việt Nam ngày 18/1/1950?",
- a:["Nhật Bản","Ấn Độ","Trung Quốc","Hoa Kỳ"],
- c:2,
- e:"Trung Quốc thiết lập quan hệ ngoại giao với Việt Nam ngày 18/1/1950."
+name:"Ấn Độ",
+symbol:"🇮🇳",
+date:"07/01/1972",
+overview:"Ấn Độ là một trong những đối tác quan trọng của Việt Nam tại khu vực Nam Á.",
+events:[
+"Năm 1972: Thiết lập quan hệ ngoại giao.",
+"Năm 2007: Thiết lập quan hệ Đối tác chiến lược.",
+"Năm 2016: Nâng cấp lên Đối tác chiến lược toàn diện."
+]
 },
 {
- q:"Việt Nam chính thức gia nhập WTO ngày nào?",
- a:["28/7/1995","11/1/2007","1/8/2020","20/9/1977"],
- c:1,
- e:"Việt Nam chính thức trở thành thành viên WTO ngày 11/1/2007."
+name:"Hoa Kỳ",
+symbol:"🇺🇸",
+date:"11/07/1995",
+overview:"Quan hệ Việt Nam – Hoa Kỳ được bình thường hóa năm 1995 và phát triển mạnh mẽ trong các lĩnh vực.",
+events:[
+"Năm 1995: Bình thường hóa và thiết lập quan hệ ngoại giao.",
+"Năm 2013: Thiết lập quan hệ Đối tác toàn diện.",
+"Năm 2023: Nâng cấp lên Đối tác chiến lược toàn diện."
+]
 },
 {
- q:"Đại hội nào khởi xướng công cuộc Đổi mới ở Việt Nam?",
- a:["Đại hội IV","Đại hội V","Đại hội VI","Đại hội VII"],
- c:2,
- e:"Đại hội VI của Đảng diễn ra tháng 12/1986, khởi xướng công cuộc Đổi mới."
+name:"Australia",
+symbol:"🇦🇺",
+date:"26/02/1973",
+overview:"Quan hệ Việt Nam – Australia phát triển trên các lĩnh vực kinh tế, giáo dục, quốc phòng và giao lưu nhân dân.",
+events:[
+"Năm 1973: Thiết lập quan hệ ngoại giao.",
+"Năm 2009: Thiết lập quan hệ Đối tác toàn diện.",
+"Năm 2024: Nâng cấp lên Đối tác chiến lược toàn diện."
+]
 },
 {
- q:"Việt Nam và Hoa Kỳ tuyên bố bình thường hóa quan hệ ngoại giao năm nào?",
- a:["1973","1986","1991","1995"],
- c:3,
- e:"Ngày 11/7/1995, hai nước tuyên bố bình thường hóa quan hệ ngoại giao."
+name:"Lào",
+symbol:"🇱🇦",
+date:"05/09/1962",
+overview:"Việt Nam và Lào có quan hệ hữu nghị truyền thống, đoàn kết đặc biệt và hợp tác toàn diện.",
+events:[
+"Năm 1962: Thiết lập quan hệ ngoại giao.",
+"Năm 1977: Ký Hiệp ước hữu nghị và hợp tác."
+]
 },
 {
- q:"Việt Nam và Australia nâng cấp quan hệ lên Đối tác chiến lược toàn diện năm nào?",
- a:["2010","2017","2020","2024"],
- c:3,
- e:"Hai nước nâng cấp quan hệ lên Đối tác chiến lược toàn diện ngày 7/3/2024."
+name:"Campuchia",
+symbol:"🇰🇭",
+date:"24/06/1967",
+overview:"Việt Nam và Campuchia thiết lập quan hệ ngoại giao năm 1967 và phát triển quan hệ hợp tác trên nhiều lĩnh vực.",
+events:[
+"Năm 1967: Thiết lập quan hệ ngoại giao.",
+"Năm 2005: Hai nước ký Hiệp ước bổ sung Hiệp ước hoạch định biên giới quốc gia."
+]
+},
+{
+name:"Indonesia",
+symbol:"🇮🇩",
+date:"30/12/1955",
+overview:"Indonesia là một trong những quốc gia Đông Nam Á có quan hệ ngoại giao sớm với Việt Nam.",
+events:[
+"Năm 1955: Thiết lập quan hệ ngoại giao.",
+"Năm 2003: Thiết lập quan hệ Đối tác chiến lược.",
+"Năm 2025: Nâng cấp lên Đối tác chiến lược toàn diện."
+]
+},
+{
+name:"Pháp",
+symbol:"🇫🇷",
+date:"12/04/1973",
+overview:"Quan hệ Việt Nam – Pháp được thiết lập trong bối cảnh hai nước hướng tới xây dựng quan hệ hợp tác sau chiến tranh.",
+events:[
+"Năm 1973: Thiết lập quan hệ ngoại giao.",
+"Năm 2013: Thiết lập quan hệ Đối tác chiến lược.",
+"Năm 2024: Nâng cấp lên Đối tác chiến lược toàn diện."
+]
 }
 ];
 
-let current=0, score=0, answered=false;
+const profileList = document.getElementById("profile-list");
+const profileSearch = document.getElementById("profile-search");
 
-function showQuestion(){
- answered=false;
- const q=questions[current];
- document.getElementById("progress").textContent=
- "CÂU "+(current+1)+" / "+questions.length;
- document.getElementById("question").textContent=q.q;
- document.getElementById("feedback").textContent="";
- document.getElementById("next").style.display="none";
- const box=document.getElementById("answers");
- box.innerHTML="";
- q.a.forEach((answer,i)=>{
-  const button=document.createElement("button");
-  button.className="answer";
-  button.textContent=String.fromCharCode(65+i)+". "+answer;
-  button.onclick=()=>chooseAnswer(i,button);
-  box.appendChild(button);
- });
+function renderProfiles(keyword="") {
+  profileList.innerHTML="";
+  const found=profiles.filter(p=>
+    p.name.toLowerCase().includes(keyword.toLowerCase())
+  );
+
+  if(found.length===0) {
+    profileList.innerHTML="<p>Không tìm thấy quốc gia phù hợp.</p>";
+    return;
+  }
+
+  found.forEach(p=>{
+    const card=document.createElement("div");
+    card.className="card profile-card";
+
+    const symbol=document.createElement("div");
+    symbol.className="country-symbol";
+    symbol.textContent=p.symbol;
+
+    const title=document.createElement("h3");
+    title.textContent=p.name;
+
+    const date=document.createElement("p");
+    date.textContent="Thiết lập quan hệ: "+p.date;
+
+    const action=document.createElement("span");
+    action.textContent="Xem hồ sơ →";
+    action.style.color="#a47725";
+    action.style.fontWeight="bold";
+
+    card.append(symbol,title,date,action);
+    card.addEventListener("click",()=>showProfile(p));
+    profileList.appendChild(card);
+  });
 }
 
-function chooseAnswer(index,button){
- if(answered)return;
- answered=true;
- const q=questions[current];
- const buttons=document.querySelectorAll(".answer");
- buttons[q.c].classList.add("correct");
- if(index===q.c){
-  score+=10;
-  document.getElementById("feedback").textContent=
-   "✓ Chính xác! "+q.e;
- }else{
-  button.classList.add("wrong");
-  document.getElementById("feedback").textContent=
-   "Chưa chính xác. "+q.e;
- }
- document.getElementById("score").textContent=score;
- document.getElementById("next").style.display="inline-block";
+function showProfile(p) {
+  document.getElementById("profile-name").textContent=p.symbol+" "+p.name;
+  document.getElementById("profile-date").textContent=p.date;
+  document.getElementById("profile-overview").textContent=p.overview;
+
+  const list=document.getElementById("profile-events");
+  list.innerHTML="";
+
+  p.events.forEach(event=>{
+    const li=document.createElement("li");
+    li.textContent=event;
+    list.appendChild(li);
+  });
+
+  const detail=document.getElementById("profile-detail");
+  detail.style.display="block";
+  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-document.getElementById("next").onclick=()=>{
- current++;
- if(current<questions.length){
+function closeProfile() {
+  document.getElementById("profile-detail").style.display="none";
+}
+
+profileSearch.addEventListener("input",e=>{
+  renderProfiles(e.target.value.trim());
+  closeProfile();
+});
+
+renderProfiles();
+
+/* ==========================
+   2. DỮ LIỆU DÒNG THỜI GIAN
+========================== */
+
+const timelineData=[
+{
+year:"1945",
+period:"1945",
+title:"Nước Việt Nam Dân chủ Cộng hòa ra đời",
+description:"Ngày 02/09/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa."
+},
+{
+year:"1946",
+period:"1945",
+title:"Hiệp định Sơ bộ Việt – Pháp",
+description:"Ngày 06/03/1946, ký Hiệp định Sơ bộ, mở ra một giải pháp ngoại giao trong bối cảnh lịch sử phức tạp."
+},
+{
+year:"1950",
+period:"1945",
+title:"Thiết lập quan hệ ngoại giao với Trung Quốc và Liên Xô",
+description:"Việt Nam thiết lập quan hệ ngoại giao với Trung Quốc ngày 18/01/1950 và Liên Xô ngày 30/01/1950."
+},
+{
+year:"1954",
+period:"1954",
+title:"Hiệp định Genève",
+description:"Ngày 21/07/1954, các văn kiện về đình chỉ chiến sự ở Việt Nam được ký kết trong khuôn khổ Hội nghị Genève."
+},
+{
+year:"1962",
+period:"1954",
+title:"Thiết lập quan hệ ngoại giao với Lào",
+description:"Ngày 05/09/1962, Việt Nam và Lào chính thức thiết lập quan hệ ngoại giao."
+},
+{
+year:"1973",
+period:"1954",
+title:"Hiệp định Paris",
+description:"Ngày 27/01/1973, Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký kết."
+},
+{
+year:"1975",
+period:"1975",
+title:"Đất nước thống nhất",
+description:"Thắng lợi ngày 30/04/1975 tạo điều kiện để Việt Nam mở rộng hoạt động đối ngoại trong giai đoạn mới."
+},
+{
+year:"1977",
+period:"1975",
+title:"Việt Nam gia nhập Liên hợp quốc",
+description:"Ngày 20/09/1977, Việt Nam chính thức trở thành thành viên thứ 149 của Liên hợp quốc."
+},
+{
+year:"1986",
+period:"1986",
+title:"Đại hội VI của Đảng",
+description:"Đại hội VI đề ra đường lối đổi mới, tạo cơ sở cho quá trình mở rộng và đổi mới hoạt động đối ngoại."
+},
+{
+year:"1995",
+period:"1986",
+title:"Bước phát triển mới trong hội nhập quốc tế",
+description:"Việt Nam gia nhập ASEAN ngày 28/07/1995 và bình thường hóa quan hệ với Hoa Kỳ ngày 11/07/1995."
+},
+{
+year:"2007",
+period:"1986",
+title:"Việt Nam gia nhập WTO",
+description:"Ngày 11/01/2007, Việt Nam chính thức trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới."
+},
+{
+year:"2023",
+period:"1986",
+title:"Nâng cấp quan hệ Việt Nam – Hoa Kỳ",
+description:"Tháng 09/2023, hai nước xác lập khuôn khổ Đối tác chiến lược toàn diện."
+},
+{
+year:"2024",
+period:"1986",
+title:"Nâng cấp quan hệ Việt Nam – Australia và Pháp",
+description:"Việt Nam nâng cấp quan hệ với Australia và Pháp lên Đối tác chiến lược toàn diện."
+}
+];
+
+const timelineList=document.getElementById("timeline-list");
+
+function renderTimeline(period="all") {
+  timelineList.innerHTML="";
+
+  const items=timelineData.filter(item=>
+    period==="all" || item.period===period
+  );
+
+  items.forEach(item=>{
+    const wrap=document.createElement("div");
+    wrap.className="time-item";
+
+    const dot=document.createElement("div");
+    dot.className="time-dot";
+
+    const content=document.createElement("div");
+    content.className="time-content";
+
+    const year=document.createElement("div");
+    year.className="year";
+    year.textContent=item.year;
+
+    const title=document.createElement("h3");
+    title.textContent=item.title;
+
+    const description=document.createElement("p");
+    description.textContent=item.description;
+
+    content.append(year,title,description);
+    wrap.append(dot,content);
+    timelineList.appendChild(wrap);
+  });
+}
+
+function filterTimeline(period,button) {
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderTimeline(period);
+}
+
+renderTimeline();
+
+/* ==========================
+   3. NGÂN HÀNG CÂU HỎI
+========================== */
+
+const questions=[
+{
+q:"Việt Nam Dân chủ Cộng hòa được thành lập vào ngày nào?",
+a:["02/09/1945","19/08/1945","06/03/1946","07/05/1954"],
+correct:0,
+explain:"Ngày 02/09/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập."
+},
+{
+q:"Việt Nam thiết lập quan hệ ngoại giao với Trung Quốc vào năm nào?",
+a:["1945","1950","1954","1960"],
+correct:1,
+explain:"Hai nước thiết lập quan hệ ngoại giao ngày 18/01/1950."
+},
+{
+q:"Việt Nam thiết lập quan hệ ngoại giao với Liên Xô vào ngày nào?",
+a:["18/01/1950","30/01/1950","07/01/1972","21/09/1973"],
+correct:1,
+explain:"Ngày 30/01/1950, Việt Nam và Liên Xô thiết lập quan hệ ngoại giao."
+},
+{
+q:"Hiệp định Genève về đình chỉ chiến sự ở Việt Nam được ký năm nào?",
+a:["1946","1950","1954","1973"],
+correct:2,
+explain:"Các văn kiện về đình chỉ chiến sự ở Việt Nam được ký ngày 21/07/1954."
+},
+{
+q:"Hiệp định Paris về Việt Nam được ký vào ngày nào?",
+a:["02/09/1945","21/07/1954","27/01/1973","30/04/1975"],
+correct:2,
+explain:"Hiệp định Paris được ký ngày 27/01/1973."
+},
+{
+q:"Việt Nam chính thức gia nhập ASEAN vào năm nào?",
+a:["1986","1990","1995","2007"],
+correct:2,
+explain:"Việt Nam gia nhập ASEAN ngày 28/07/1995."
+},
+{
+q:"Việt Nam trở thành thành viên Liên hợp quốc vào năm nào?",
+a:["1975","1977","1986","1995"],
+correct:1,
+explain:"Việt Nam chính thức gia nhập Liên hợp quốc ngày 20/09/1977."
+},
+{
+q:"Việt Nam và Hoa Kỳ bình thường hóa quan hệ vào năm nào?",
+a:["1973","1986","1995","2000"],
+correct:2,
+explain:"Ngày 11/07/1995, hai nước tuyên bố bình thường hóa quan hệ và thiết lập quan hệ ngoại giao."
+},
+{
+q:"Việt Nam chính thức gia nhập WTO vào năm nào?",
+a:["1995","2000","2007","2010"],
+correct:2,
+explain:"Ngày 11/01/2007, Việt Nam trở thành thành viên thứ 150 của WTO."
+},
+{
+q:"Năm 2023, Việt Nam nâng cấp quan hệ lên Đối tác chiến lược toàn diện với quốc gia nào?",
+a:["Hoa Kỳ","Pháp","Australia","Indonesia"],
+correct:0,
+explain:"Việt Nam và Hoa Kỳ xác lập khuôn khổ Đối tác chiến lược toàn diện vào tháng 09/2023."
+}
+];
+
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+function startQuiz() {
+  questionIndex=0;
+  score=0;
+  document.getElementById("quiz-start").style.display="none";
+  document.getElementById("quiz-result").style.display="none";
+  document.getElementById("quiz-play").style.display="block";
   showQuestion();
- }else{
-  document.getElementById("progress").textContent="HOÀN THÀNH";
-  document.getElementById("question").textContent=
-   "Chúc mừng bạn đã hoàn thành hành trình!";
-  document.getElementById("answers").innerHTML="";
-  document.getElementById("feedback").textContent=
-   "Bạn đạt "+score+"/"+(questions.length*10)+
-   " điểm. Hãy tiếp tục khám phá lịch sử ngoại giao Việt Nam!";
-  const btn=document.getElementById("next");
-  btn.textContent="CHƠI LẠI ↻";
-  btn.onclick=()=>{
-   current=0;score=0;
-   document.getElementById("score").textContent=0;
-   btn.textContent="CÂU TIẾP THEO →";
-   btn.onclick=nextQuestion;
-   showQuestion();
-  };
- }
-};
-function nextQuestion(){
- current++;
- if(current<questions.length)showQuestion();
-}
-showQuestion();
-</script>
-
-<!-- =========================================
-     BẢN ĐỒ NGOẠI GIAO VIỆT NAM 1945–NAY
-     Leaflet + World Atlas + TopoJSON
-========================================= -->
-
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
-
-<style>
-#diplomacy-map { 
-  background: #0b1730;
-  color: #ffffff;
-  padding: 55px 20px;
-  font-family: Arial, sans-serif;
 }
 
-#diplomacy-map .map-container {
-  max-width: 1250px;
-  margin: auto;
+function showQuestion() {
+  answered=false;
+  const q=questions[questionIndex];
+
+  document.getElementById("question-count").textContent=
+    "Câu "+(questionIndex+1)+"/"+questions.length;
+
+  document.getElementById("current-score").textContent=score+" điểm";
+
+  document.getElementById("progress-bar").style.width=
+    (questionIndex/questions.length*100)+"%";
+
+  document.getElementById("question").textContent=q.q;
+
+  document.getElementById("feedback").textContent="";
+  document.getElementById("next-button").style.display="none";
+
+  const answers=document.getElementById("answers");
+  answers.innerHTML="";
+
+  q.a.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.className="answer";
+    button.textContent=String.fromCharCode(65+index)+". "+answer;
+    button.addEventListener("click",()=>chooseAnswer(index,button));
+    answers.appendChild(button);
+  });
 }
 
-#diplomacy-map h2 {
-  color: #e8c875;
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-#diplomacy-map .map-intro {
-  color: #cbd5e1;
-  text-align: center;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-#diplomacy-map .map-tools {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 15px;
-}
-
-#diplomacy-map input {
-  flex: 1;
-  min-width: 220px;
-  padding: 13px;
-  border-radius: 8px;
-  border: 1px solid #52627a;
-  background: #142440;
-  color: white;
-  font-size: 15px;
-}
-
-#diplomacy-map button {
-  padding: 12px 18px;
-  background: #d4ad55;
-  border: none;
-  border-radius: 8px;
-  color: #142440;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#diplomacy-map button:hover {
-  background: #f0d58b;
-}
-
-#world-map {
-  height: 500px;
-  width: 100%;
-  border-radius: 14px;
-  border: 1px solid #52627a;
-  z-index: 1;
-  background: #e8eef5;
-}
-
-#country-info {
-  margin-top: 20px;
-  padding: 25px;
-  background: #142440;
-  border: 1px solid #344b6c;
-  border-radius: 12px;
-  line-height: 1.8;
-  min-height: 500px;
-}
-
-#country-info h3 {
-  color: #e8c875;
-  margin-top: 0;
-}
-
-#country-info .muted {
-  color: #cbd5e1;
-}
-
-#map-status {
-  color: #cbd5e1;
-  margin-top: 12px;
-  font-size: 13px;
-}
-
-#map-legend {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin: 15px 0;
-  color: #cbd5e1;
-  font-size: 13px;
-}
-
-#map-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-#map-legend i {
-  width: 13px;
-  height: 13px;
-  display: inline-block;
-  border-radius: 3px;
-}
-
-@media(max-width:600px) {
-  #world-map {
-    height: 400px;
-  }
-
-  #diplomacy-map h2 {
-    font-size: 23px;
-  }
-}
-</style>
-
-<section id="diplomacy-map">
-  <div class="map-container">
-
-    <h2>BẢN ĐỒ NGOẠI GIAO VIỆT NAM</h2>
-
-    <p class="map-intro">
-      Khám phá lịch sử quan hệ ngoại giao Việt Nam
-      với các quốc gia trên thế giới từ năm 1945 đến nay.
-      Nhấn vào từng quốc gia để tìm hiểu.
-    </p>
-
-    <div class="map-tools">
-      <input
-        id="country-search"
-        type="search"
-        placeholder="Tìm quốc gia..."
-        aria-label="Tìm quốc gia"
-      />
-      <button id="search-country" type="button">
-        TÌM KIẾM
-      </button>
-      <button id="reset-map" type="button">
-        TOÀN CẢNH
-      </button>
-    </div>
-
-    <div id="map-legend">
-      <span>
-        <i style="background:#d4ad55"></i>
-        Có hồ sơ dữ liệu mẫu
-      </span>
-      <span>
-        <i style="background:#29415f"></i>
-        Chưa có hồ sơ dữ liệu
-      </span>
-    </div>
-
-    <div id="world-map"></div>
-
-    <p id="map-status" aria-live="polite">
-      Đang chuẩn bị dữ liệu bản đồ...
-    </p>
-
-    <div id="country-info" aria-live="polite">
-      <h3>HÃY CHỌN MỘT QUỐC GIA</h3>
-      <p class="muted">
-        Nhấn trực tiếp vào một quốc gia trên bản đồ
-        để xem thông tin quan hệ ngoại giao với Việt Nam.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-
-<script>
-(function () {
-  function startDiplomacyMap() {
-
-    const mapElement = document.getElementById("world-map");
-
-    if (!mapElement || !window.L || !window.topojson) {
-      return;
-    }
-
-    if (mapElement.dataset.initialized === "true") {
-      return;
-    }
-
-    mapElement.dataset.initialized = "true";
-
-    const info = document.getElementById("country-info");
-    const status = document.getElementById("map-status");
-    const searchInput = document.getElementById("country-search");
-
-    // HỒ SƠ DỮ LIỆU BAN ĐẦU
-    // Mã quốc gia theo ISO 3166-1 numeric.
-
-    const diplomaticData = {
-      "156": {
-        name: "Trung Quốc",
-        date: "18/01/1950",
-        history: "Việt Nam và Trung Quốc thiết lập quan hệ ngoại giao ngày 18/01/1950.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Trung Quốc."
-      },
-
-      "643": {
-        name: "Liên bang Nga",
-        date: "30/01/1950 (Việt Nam – Liên Xô)",
-        history: "Việt Nam thiết lập quan hệ ngoại giao với Liên Xô ngày 30/01/1950. Liên bang Nga kế thừa quan hệ với Việt Nam sau khi Liên Xô tan rã.",
-        source: "Cần phân biệt mốc quan hệ Việt Nam – Liên Xô và Việt Nam – Liên bang Nga."
-      },
-
-      "392": {
-        name: "Nhật Bản",
-        date: "21/09/1973",
-        history: "Việt Nam và Nhật Bản chính thức thiết lập quan hệ ngoại giao ngày 21/09/1973.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Nhật Bản."
-      },
-
-      "356": {
-        name: "Ấn Độ",
-        date: "07/01/1972",
-        history: "Việt Nam và Ấn Độ chính thức thiết lập quan hệ ngoại giao ngày 07/01/1972.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Ấn Độ."
-      },
-
-      "840": {
-        name: "Hoa Kỳ",
-        date: "11/07/1995",
-        history: "Việt Nam và Hoa Kỳ tuyên bố bình thường hóa quan hệ và thiết lập quan hệ ngoại giao ngày 11/07/1995.",
-        source: "Mốc bình thường hóa và thiết lập quan hệ ngoại giao Việt Nam – Hoa Kỳ."
-      },
-
-      "036": {
-        name: "Australia",
-        date: "26/02/1973",
-        history: "Việt Nam và Australia thiết lập quan hệ ngoại giao ngày 26/02/1973.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Australia."
-      },
-
-      "418": {
-        name: "Lào",
-        date: "05/09/1962",
-        history: "Việt Nam và Lào chính thức thiết lập quan hệ ngoại giao ngày 05/09/1962.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Lào."
-      },
-
-      "116": {
-        name: "Campuchia",
-        date: "24/06/1967",
-        history: "Việt Nam và Campuchia thiết lập quan hệ ngoại giao ngày 24/06/1967.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Campuchia."
-      },
-
-      "360": {
-        name: "Indonesia",
-        date: "30/12/1955",
-        history: "Việt Nam và Indonesia thiết lập quan hệ ngoại giao ngày 30/12/1955.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Indonesia."
-      },
-
-      "250": {
-        name: "Pháp",
-        date: "12/04/1973",
-        history: "Việt Nam và Pháp thiết lập quan hệ ngoại giao ngày 12/04/1973.",
-        source: "Mốc thiết lập quan hệ ngoại giao Việt Nam – Pháp."
-      }
-    };
-
-    // Tên tiếng Việt cho các quốc gia tiêu biểu.
-
-    const vietnameseNames = {
-      "156": "Trung Quốc",
-      "643": "Liên bang Nga",
-      "392": "Nhật Bản",
-      "356": "Ấn Độ",
-      "840": "Hoa Kỳ",
-      "036": "Australia",
-      "418": "Lào",
-      "116": "Campuchia",
-      "360": "Indonesia",
-      "250": "Pháp",
-      "410": "Hàn Quốc",
-      "764": "Thái Lan",
-      "704": "Việt Nam",
-      "608": "Philippines",
-      "458": "Malaysia",
-      "702": "Singapore",
-      "104": "Myanmar",
-      "050": "Bangladesh",
-      "586": "Pakistan",
-      "682": "Ả Rập Xê Út",
-      "276": "Đức",
-      "826": "Vương quốc Anh",
-      "380": "Italy",
-      "724": "Tây Ban Nha",
-      "124": "Canada",
-      "076": "Brazil",
-      "710": "Nam Phi",
-      "566": "Nigeria",
-      "818": "Ai Cập",
-      "792": "Thổ Nhĩ Kỳ"
-    };
-
-    // Khởi tạo bản đồ.
-
-    const map = L.map("world-map", {
-      minZoom: 2,
-      maxZoom: 7
-    }).setView([20, 10], 2);
-
-    L.tileLayer(
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        attribution: "&copy; OpenStreetMap contributors",
-        maxZoom: 19
-      }
-    ).addTo(map);
-
-    let countryLayer;
-    let allCountries = [];
-
-    function getId(feature) {
-      return String(feature.id).padStart(3, "0");
-    }
-
-    function getName(feature) {
-      const id = getId(feature);
-
-      return vietnameseNames[id] ||
-        (feature.properties && feature.properties.name) ||
-        "Quốc gia chưa xác định";
-    }
-
-    function defaultStyle(feature) {
-      const id = getId(feature);
-
-      return {
-        color: "#ffffff",
-        weight: 0.7,
-        fillColor: diplomaticData[id] ? "#d4ad55" : "#29415f",
-        fillOpacity: 0.85
-      };
-    }
-
-    function showCountry(feature) {
-
-      const id = getId(feature);
-      const name = getName(feature);
-      const country = diplomaticData[id];
-
-      info.replaceChildren();
-
-      const heading = document.createElement("h3");
-      heading.textContent = name.toUpperCase();
-      info.appendChild(heading);
-
-      if (country) {
-
-        const date = document.createElement("p");
-        date.textContent =
-          "Ngày thiết lập quan hệ: " + country.date;
-
-        const history = document.createElement("p");
-        history.textContent = country.history;
-
-        const source = document.createElement("p");
-        source.className = "muted";
-        source.textContent = "Ghi chú: " + country.source;
-
-        info.append(date, history, source);
-
-      } else {
-
-        const message = document.createElement("p");
-        message.className = "muted";
-        message.textContent =
-          "Quốc gia đã được chọn. Hồ sơ quan hệ ngoại giao với Việt Nam chưa được bổ sung vào cơ sở dữ liệu của website.";
-
-        info.appendChild(message);
-
-        const note = document.createElement("p");
-        note.className = "muted";
-        note.textContent =
-          "Chưa thể kết luận tình trạng quan hệ ngoại giao chỉ từ việc quốc gia xuất hiện trên bản đồ.";
-
-        info.appendChild(note);
-      }
-
-      info.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
-    }
-
-    function selectCountry(feature) {
-
-      showCountry(feature);
-
-      if (countryLayer) {
-        countryLayer.eachLayer(function(layer) {
-          if (layer.feature === feature) {
-            layer.setStyle({
-              color: "#ffffff",
-              weight: 2.5,
-              fillColor: "#f3d58b",
-              fillOpacity: 1
-            });
-
-            if (layer.bringToFront) {
-              layer.bringToFront();
-            }
-          } else {
-            countryLayer.resetStyle(layer);
-          }
-        });
-      }
-    }
-
-    // Tải dữ liệu địa lý của toàn bộ quốc gia.
-
-    status.textContent = "Đang tải dữ liệu các quốc gia...";
-
-    fetch(
-      "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
-    )
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error("Không tải được dữ liệu bản đồ.");
-        }
-        return response.json();
-      })
-      .then(function(data) {
-
-        const collection = topojson.feature(
-          data,
-          data.objects.countries
-        );
-
-        allCountries = collection.features;
-
-        countryLayer = L.geoJSON(collection, {
-
-          style: defaultStyle,
-
-          onEachFeature: function(feature, layer) {
-
-            layer.on("click", function() {
-              selectCountry(feature);
-            });
-
-            layer.on("mouseover", function() {
-              layer.setStyle({
-                weight: 1.8,
-                color: "#ffffff",
-                fillOpacity: 1
-              });
-            });
-
-            layer.on("mouseout", function() {
-              countryLayer.resetStyle(layer);
-            });
-
-          }
-
-        }).addTo(map);
-
-        status.textContent =
-          "Đã tải " + allCountries.length +
-          " vùng lãnh thổ trên bản đồ. Có " +
-          Object.keys(diplomaticData).length +
-          " hồ sơ ngoại giao mẫu đang được tích hợp.";
-
-      })
-      .catch(function(error) {
-
-        status.textContent =
-          "Không thể tải bản đồ. Hãy kiểm tra kết nối Internet và tải lại trang.";
-
-        console.error(error);
-
-      });
-
-    // Tìm kiếm quốc gia.
-
-    function searchCountry() {
-
-      const keyword = searchInput.value.trim().toLowerCase();
-
-      if (!keyword) {
-        status.textContent = "Hãy nhập tên quốc gia cần tìm.";
-        return;
-      }
-
-      const found = allCountries.find(function(feature) {
-
-        const name = getName(feature).toLowerCase();
-
-        const originalName =
-          String(
-            (feature.properties && feature.properties.name) || ""
-          ).toLowerCase();
-
-        return name.includes(keyword) ||
-          originalName.includes(keyword);
-
-      });
-
-      if (!found) {
-        status.textContent =
-          "Không tìm thấy quốc gia. Hãy thử tên tiếng Anh hoặc tiếng Việt.";
-        return;
-      }
-
-      selectCountry(found);
-
-      const bounds = L.geoJSON(found).getBounds();
-
-      if (bounds.isValid()) {
-        map.fitBounds(bounds, {
-          padding: [25, 25],
-          maxZoom: 5
-        });
-      }
-
-      status.textContent =
-        "Đã tìm thấy: " + getName(found);
-    }
-
-    document
-      .getElementById("search-country")
-      .addEventListener("click", searchCountry);
-
-    searchInput.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        searchCountry();
-      }
-    });
-
-    document
-      .getElementById("reset-map")
-      .addEventListener("click", function() {
-        map.setView([20, 10], 2);
-        searchInput.value = "";
-
-        info.innerHTML =
-          "<h3>HÃY CHỌN MỘT QUỐC GIA</h3>" +
-          "<p class='muted'>Nhấn vào quốc gia trên bản đồ để khám phá.</p>";
-
-        if (countryLayer) {
-          countryLayer.resetStyle();
-        }
-      });
-
-    // Sửa kích thước bản đồ khi trình duyệt hiển thị.
-
-    setTimeout(function() {
-      map.invalidateSize();
-    }, 300);
-
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      startDiplomacyMap
-    );
+function chooseAnswer(index,button) {
+  if(answered) return;
+  answered=true;
+
+  const q=questions[questionIndex];
+  const buttons=document.querySelectorAll(".answer");
+
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct) b.classList.add("correct");
+  });
+
+  if(index===q.correct) {
+    score+=10;
+    document.getElementById("feedback").textContent=
+      "Chính xác! +10 điểm. "+q.explain;
   } else {
-    startDiplomacyMap();
+    button.classList.add("wrong");
+    document.getElementById("feedback").textContent=
+      "Chưa chính xác. "+q.explain;
   }
 
-})();
+  document.getElementById("current-score").textContent=score+" điểm";
+  document.getElementById("next-button").style.display="inline-block";
+
+  if(questionIndex===questions.length-1) {
+    document.getElementById("next-button").textContent="Xem kết quả";
+  }
+}
+
+function nextQuestion() {
+  questionIndex++;
+  if(questionIndex<questions.length) {
+    showQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+/* ==========================
+   4. ĐIỂM VÀ HUY HIỆU
+========================== */
+
+function finishQuiz() {
+  document.getElementById("quiz-play").style.display="none";
+  document.getElementById("quiz-result").style.display="block";
+  document.getElementById("progress-bar").style.width="100%";
+
+  document.getElementById("result-score").textContent=
+    "Bạn đạt "+score+"/100 điểm.";
+
+  let level="Người mới tìm hiểu";
+  let message="Hãy tiếp tục khám phá lịch sử ngoại giao Việt Nam!";
+
+  if(score>=100) {
+    level="Đại sứ tri thức";
+    message="Xuất sắc! Bạn đã chinh phục toàn bộ câu hỏi.";
+  } else if(score>=80) {
+    level="Sứ giả triển vọng";
+    message="Rất tốt! Bạn có kiến thức lịch sử vững vàng.";
+  } else if(score>=50) {
+    level="Nhà khám phá";
+    message="Bạn đã có nền tảng kiến thức khá tốt.";
+  } else if(score>=20) {
+    level="Người tìm hiểu";
+    message="Bạn đã có những bước đầu khám phá lịch sử.";
+  }
+
+  document.getElementById("result-message").textContent=message;
+  document.getElementById("total-score").textContent=score;
+  document.getElementById("player-level").textContent=level;
+
+  document.getElementById("badge-1").classList.toggle("locked",score<20);
+  document.getElementById("badge-2").classList.toggle("locked",score<50);
+  document.getElementById("badge-3").classList.toggle("locked",score<80);
+  document.getElementById("badge-4").classList.toggle("locked",score<100);
+
+  document.getElementById("achievements").scrollIntoView({behavior:"smooth"});
+}
+
+function restartQuiz() {
+  document.getElementById("quiz-result").style.display="none";
+  document.getElementById("quiz-start").style.display="block";
+}
 </script>
 
 </body>
