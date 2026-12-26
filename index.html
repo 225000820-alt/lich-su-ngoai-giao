@@ -1589,9 +1589,11 @@ let questionIndex=0;
 let score=0;
 let answered=false;
 
-function startQuiz() let activeQuestions = [];
+let activeQuestions = [];
 
-function startQuiz(period = "all") { alert("Hàm startQuiz đã hoạt động!");
+function startQuiz(period = "all") {
+  alert("Hàm startQuiz đã hoạt động!");
+
   if (period === "all") {
     activeQuestions = questions;
   } else {
@@ -1599,7 +1601,6 @@ function startQuiz(period = "all") { alert("Hàm startQuiz đã hoạt động!"
       item.q.startsWith("[" + period + "]")
     );
   }
-
   if (activeQuestions.length === 0) {
     alert("Chưa có câu hỏi thuộc giai đoạn này!");
     return;
