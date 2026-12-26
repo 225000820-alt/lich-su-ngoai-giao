@@ -1591,25 +1591,38 @@ let answered=false;
 
 let activeQuestions = [];
 
+```javascript
 function startQuiz(period = "all") {
-  alert("Hàm startQuiz đã hoạt động!");
 
- const normalizePeriod = value =>
-  String(value).replace(/[–—−]/g, "-").trim();
+  const normalizePeriod = value =>
+    String(value).replace(/[–—−]/g, "-").trim();
 
-if (period === "all") {
-  activeQuestions = questions;
-} else {
-  activeQuestions = questions.filter(item => {
-    const match = item.q.match(/^\[([^\]]+)\]/);
-    return match &&
-      normalizePeriod(match[1]) === normalizePeriod(period);
-  });
-}
+  if (period === "all") {
+    activeQuestions = questions;
+  } else {
+    activeQuestions = questions.filter(item => {
+      const match = item.q.match(/^\[([^\]]+)\]/);
+
+      return match &&
+        normalizePeriod(match[1]) === normalizePeriod(period);
+    });
+  }
+
   if (activeQuestions.length === 0) {
     alert("Chưa có câu hỏi thuộc giai đoạn này!");
     return;
-  } 
+  }
+
+  questionIndex = 0;
+  score = 0;
+
+  document.getElementById("quiz-start").style.display = "none";
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-play").style.display = "block";
+
+  showQuestion();
+}
+```
   questionIndex = 0;
   console.log("Số câu hỏi:", activeQuestions.length);
 console.log("Câu hỏi đầu tiên:", activeQuestions[0]);
