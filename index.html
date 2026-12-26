@@ -1622,18 +1622,6 @@ function startQuiz(period = "all") {
 
   showQuestion();
 }
-```
-  questionIndex = 0;
-  console.log("Số câu hỏi:", activeQuestions.length);
-console.log("Câu hỏi đầu tiên:", activeQuestions[0]);
-score = 0;
-
-document.getElementById("quiz-start").style.display = "none";
-document.getElementById("quiz-result").style.display = "none";
-document.getElementById("quiz-play").style.display = "block";
-
-showQuestion();
-}
 
 function showQuestion() {
   answered = false;
