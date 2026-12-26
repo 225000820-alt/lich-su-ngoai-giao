@@ -1591,7 +1591,7 @@ let answered=false;
 
 let activeQuestions = [];
 
-```javascript
+
 function startQuiz(period = "all") {
   const normalizePeriod = value =>
     String(value).replace(/[–—−]/g, "-").trim();
@@ -1620,21 +1620,6 @@ function startQuiz(period = "all") {
 
   showQuestion();
 }
-  if (activeQuestions.length === 0) {
-    alert("Chưa có câu hỏi thuộc giai đoạn này!");
-    return;
-  }
-
-  questionIndex = 0;
-  score = 0;
-
-  document.getElementById("quiz-start").style.display = "none";
-  document.getElementById("quiz-result").style.display = "none";
-  document.getElementById("quiz-play").style.display = "block";
-
-  showQuestion();
-}
-
 function showQuestion() {
   answered = false;
 
