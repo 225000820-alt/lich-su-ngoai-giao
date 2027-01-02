@@ -428,6 +428,14 @@ body {
 .map-country-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:20px}
 .map-country-btn {background:#fff;border:1px solid #d8e0ea;border-radius:9px;padding:11px;cursor:pointer;color:var(--navy);font-weight:600}
 .map-country-btn:hover {border-color:var(--gold);background:#fffaf0}
+.vn-label {color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 4px #102544,1px 1px 3px #102544;white-space:nowrap}
+.vn-glow {filter:drop-shadow(0 0 7px #ffd45c) drop-shadow(0 0 13px #e53935)}
+.map-country-btn.active {background:#fff1cc;border:2px solid var(--gold);color:#8b2424}
+
+/* Viet Nam highlight and diplomatic connection */
+.vn-label { color:#fff; font-weight:800; font-size:15px; text-shadow:0 1px 4px #102544, 1px 1px 3px #102544; white-space:nowrap; }
+.vn-glow { filter: drop-shadow(0 0 7px #ffd45c) drop-shadow(0 0 13px #e53935); }
+.map-country-btn.active {background:#fff1cc;border:2px solid var(--gold);color:#8b2424}
 @media(max-width:650px){#diplomacy-map{height:390px}}
 
 </style> 
@@ -1760,60 +1768,64 @@ function restartQuiz() {
 }
 
 
-/* ==========================
-   BAN DO NGOAI GIAO TUONG TAC
-========================== */
+/* BAN DO NGOAI GIAO TUONG TAC - VIET NAM LA TRUNG TAM */
 const diplomacyMapData = [
-  {name:"Trung Quốc", flag:"🇨🇳", date:"18/01/1950", lat:35.86, lon:104.19, note:"Thiết lập quan hệ ngoại giao với nước Cộng hòa Nhân dân Trung Hoa năm 1950."},
-  {name:"Liên bang Nga (Liên Xô trước đây)", flag:"🇷🇺", date:"30/01/1950", lat:61.52, lon:105.32, note:"Việt Nam thiết lập quan hệ ngoại giao với Liên Xô năm 1950; quan hệ được Liên bang Nga kế thừa."},
-  {name:"Ấn Độ", flag:"🇮🇳", date:"07/01/1972", lat:21.0, lon:78.0, note:"Thiết lập quan hệ ngoại giao năm 1972; nâng cấp lên Đối tác chiến lược toàn diện năm 2016."},
-  {name:"Lào", flag:"🇱🇦", date:"05/09/1962", lat:19.86, lon:102.5, note:"Hai nước thiết lập quan hệ ngoại giao năm 1962, có quan hệ hữu nghị truyền thống và hợp tác đặc biệt."},
-  {name:"Campuchia", flag:"🇰🇭", date:"24/06/1967", lat:12.57, lon:104.99, note:"Hai nước thiết lập quan hệ ngoại giao năm 1967."},
-  {name:"Cuba", flag:"🇨🇺", date:"02/12/1960", lat:21.52, lon:-77.78, note:"Việt Nam và Cuba thiết lập quan hệ ngoại giao năm 1960."},
-  {name:"Nhật Bản", flag:"🇯🇵", date:"21/09/1973", lat:36.2, lon:138.25, note:"Thiết lập quan hệ ngoại giao năm 1973; nâng cấp lên Đối tác chiến lược toàn diện năm 2023."},
-  {name:"Australia", flag:"🇦🇺", date:"26/02/1973", lat:-25.27, lon:133.77, note:"Thiết lập quan hệ ngoại giao năm 1973; nâng cấp lên Đối tác chiến lược toàn diện năm 2024."},
-  {name:"Pháp", flag:"🇫🇷", date:"12/04/1973", lat:46.23, lon:2.21, note:"Hai nước chính thức thiết lập quan hệ ngoại giao năm 1973."},
-  {name:"Hoa Kỳ", flag:"🇺🇸", date:"11/07/1995", lat:39.5, lon:-98.35, note:"Hai nước bình thường hóa và thiết lập quan hệ ngoại giao năm 1995; nâng cấp lên Đối tác chiến lược toàn diện năm 2023."},
-  {name:"Indonesia", flag:"🇮🇩", date:"30/12/1955", lat:-0.79, lon:113.92, note:"Việt Nam và Indonesia thiết lập quan hệ ngoại giao năm 1955."},
-  {name:"New Zealand", flag:"🇳🇿", date:"19/06/1975", lat:-40.9, lon:174.88, note:"Việt Nam và New Zealand thiết lập quan hệ ngoại giao năm 1975; nâng cấp lên Đối tác chiến lược toàn diện năm 2025."}
+{name:"Trung Quốc",flag:"🇨🇳",date:"18/01/1950",lat:35.86,lon:104.19,note:"Thiết lập quan hệ ngoại giao với nước Cộng hòa Nhân dân Trung Hoa năm 1950."},
+{name:"Liên bang Nga (Liên Xô trước đây)",flag:"🇷🇺",date:"30/01/1950",lat:61.52,lon:105.32,note:"Việt Nam thiết lập quan hệ ngoại giao với Liên Xô năm 1950; quan hệ được Liên bang Nga kế thừa."},
+{name:"Ấn Độ",flag:"🇮🇳",date:"07/01/1972",lat:21,lon:78,note:"Thiết lập quan hệ ngoại giao năm 1972."},
+{name:"Lào",flag:"🇱🇦",date:"05/09/1962",lat:19.86,lon:102.5,note:"Hai nước thiết lập quan hệ ngoại giao năm 1962."},
+{name:"Campuchia",flag:"🇰🇭",date:"24/06/1967",lat:12.57,lon:104.99,note:"Hai nước thiết lập quan hệ ngoại giao năm 1967."},
+{name:"Cuba",flag:"🇨🇺",date:"02/12/1960",lat:21.52,lon:-77.78,note:"Việt Nam và Cuba thiết lập quan hệ ngoại giao năm 1960."},
+{name:"Nhật Bản",flag:"🇯🇵",date:"21/09/1973",lat:36.2,lon:138.25,note:"Thiết lập quan hệ ngoại giao năm 1973."},
+{name:"Australia",flag:"🇦🇺",date:"26/02/1973",lat:-25.27,lon:133.77,note:"Thiết lập quan hệ ngoại giao năm 1973."},
+{name:"Pháp",flag:"🇫🇷",date:"12/04/1973",lat:46.23,lon:2.21,note:"Hai nước chính thức thiết lập quan hệ ngoại giao năm 1973."},
+{name:"Hoa Kỳ",flag:"🇺🇸",date:"11/07/1995",lat:39.5,lon:-98.35,note:"Hai nước bình thường hóa và thiết lập quan hệ ngoại giao năm 1995."},
+{name:"Indonesia",flag:"🇮🇩",date:"30/12/1955",lat:-0.79,lon:113.92,note:"Việt Nam và Indonesia thiết lập quan hệ ngoại giao năm 1955."},
+{name:"New Zealand",flag:"🇳🇿",date:"19/06/1975",lat:-40.9,lon:174.88,note:"Việt Nam và New Zealand thiết lập quan hệ ngoại giao năm 1975."}
 ];
-
-let diplomacyMap = null;
+let diplomacyMap=null, diplomacyConnection=null, selectedDiplomacyMarker=null;
+const VIETNAM_CENTER=[16.2,106.0];
+function connectionCurve(a,b){
+ const dx=b[1]-a[1],dy=b[0]-a[0],d=Math.sqrt(dx*dx+dy*dy)||1,bend=Math.min(13,Math.max(2.5,d*.16));
+ const c=[(a[0]+b[0])/2+(dx/d)*bend,(a[1]+b[1])/2-(dy/d)*bend],pts=[];
+ for(let i=0;i<=60;i++){const t=i/60,u=1-t;pts.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]);}
+ return pts;
+}
+function selectDiplomacyCountry(country,marker,button){
+ if(diplomacyConnection)diplomacyMap.removeLayer(diplomacyConnection);
+ document.querySelectorAll(".map-country-btn").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(selectedDiplomacyMarker)selectedDiplomacyMarker.setStyle({color:"#fff",fillColor:"#1d416c"});
+ selectedDiplomacyMarker=marker;marker.setStyle({color:"#f2bd42",fillColor:"#d71920",radius:11});
+ diplomacyConnection=L.polyline(connectionCurve(VIETNAM_CENTER,[country.lat,country.lon]),{color:"#f2bd42",weight:5,opacity:.95,dashArray:"12 10",lineCap:"round"}).addTo(diplomacyMap);
+ marker.bindPopup(`<strong>${country.flag} ${country.name}</strong><br><b>Thiết lập quan hệ:</b> ${country.date}<br>${country.note}<br><b>Kết nối:</b> Việt Nam ↔ ${country.name}`).openPopup();
+ diplomacyMap.fitBounds(L.latLngBounds([VIETNAM_CENTER,[country.lat,country.lon]]),{padding:[55,55],maxZoom:5});
+}
 function initDiplomacyMap(){
-  const mapElement = document.getElementById("diplomacy-map");
-  if (!mapElement || typeof L === "undefined" || diplomacyMap) return;
-  diplomacyMap = L.map(mapElement, {scrollWheelZoom:false}).setView([18, 35], 2);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-    maxZoom: 18
-  }).addTo(diplomacyMap);
-  const bounds = [];
-  const list = document.getElementById("map-country-list");
-  diplomacyMapData.forEach(country => {
-    const marker = L.marker([country.lat, country.lon]).addTo(diplomacyMap);
-    const popup = `<strong>${country.flag} ${country.name}</strong><br><b>Thiết lập quan hệ:</b> ${country.date}<br>${country.note}`;
-    marker.bindPopup(popup);
-    bounds.push([country.lat, country.lon]);
-    const button = document.createElement("button");
-    button.className = "map-country-btn";
-    button.type = "button";
-    button.textContent = `${country.flag} ${country.name}`;
-    button.addEventListener("click", () => {
-      diplomacyMap.setView([country.lat, country.lon], 4);
-      marker.openPopup();
-      mapElement.scrollIntoView({behavior:"smooth", block:"center"});
-    });
-    list.appendChild(button);
-  });
-  if (bounds.length) diplomacyMap.fitBounds(bounds, {padding:[25,25], maxZoom:3});
-  setTimeout(() => diplomacyMap.invalidateSize(), 250);
+ const el=document.getElementById("diplomacy-map");
+ if(!el||typeof L==="undefined"||diplomacyMap)return;
+ diplomacyMap=L.map(el,{scrollWheelZoom:false}).setView(VIETNAM_CENTER,4);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:18}).addTo(diplomacyMap);
+ // Đường bao lãnh thổ đất liền Việt Nam (tọa độ địa lý, thứ tự [vĩ độ, kinh độ]).
+ // Dữ liệu hình học khái quát từ Natural Earth qua bộ GeoJSON CountryJS.
+ const outline=[[21.55238,108.05018],[20.696851,106.715068],[19.75205,105.881682],[19.058165,105.662006],[18.004121,106.426817],[16.697457,107.361954],[16.079742,108.269495],[15.276691,108.877107],[13.426028,109.33527],[11.666859,109.200136],[11.008321,108.36613],[10.364484,107.220929],[9.53084,106.405113],[8.59976,105.158264],[9.241038,104.795185],[9.918491,105.076202],[10.486544,104.334335],[10.88931,105.199915],[10.961812,106.24967],[11.567615,105.810524],[12.337206,107.491403],[13.535531,107.614548],[14.202441,107.382727],[15.202173,107.564525],[15.908538,107.312706],[16.604284,106.556008],[17.485315,105.925762],[18.666975,105.094598],[19.265181,103.896532],[19.624668,104.183388],[19.886642,104.822574],[20.758733,104.435],[20.766562,103.203861],[21.675137,102.754896],[22.464753,102.170436],[22.708795,102.706992],[22.703757,103.504515],[22.81915,104.476858],[23.352063,105.329209],[22.976892,105.811247],[22.794268,106.725403],[22.218205,106.567273],[21.811899,107.04342],[21.55238,108.05018]];
+ const vietnamShape=L.polygon(outline,{color:"#ffd45c",weight:3,fillColor:"#d71920",fillOpacity:.8,className:"vn-glow"}).addTo(diplomacyMap);
+ diplomacyMap.fitBounds(vietnamShape.getBounds(),{padding:[35,35],maxZoom:5});
+ vietnamShape.bindPopup("<b>🇻🇳 VIỆT NAM</b><br>Trung tâm kết nối ngoại giao.");
+ L.marker(VIETNAM_CENTER,{icon:L.divIcon({className:"",html:'<span class="vn-label">🇻🇳 VIỆT NAM</span>',iconSize:[105,24],iconAnchor:[52,12]})}).addTo(diplomacyMap);
+ const list=document.getElementById("map-country-list");
+ diplomacyMapData.forEach(country=>{
+  const marker=L.circleMarker([country.lat,country.lon],{radius:8,color:"#fff",weight:2,fillColor:"#1d416c",fillOpacity:1}).addTo(diplomacyMap);
+  marker.bindTooltip(`${country.flag} ${country.name}`);
+  const button=document.createElement("button");button.className="map-country-btn";button.type="button";button.textContent=`${country.flag} ${country.name}`;
+  button.addEventListener("click",()=>{selectDiplomacyCountry(country,marker,button);el.scrollIntoView({behavior:"smooth",block:"center"});});
+  marker.on("click",()=>selectDiplomacyCountry(country,marker,button));list.appendChild(button);
+ });
+ const reset=document.createElement("button");reset.className="map-country-btn";reset.type="button";reset.textContent="🇻🇳 Trở về Việt Nam";
+ reset.addEventListener("click",()=>{if(diplomacyConnection)diplomacyMap.removeLayer(diplomacyConnection);diplomacyConnection=null;if(selectedDiplomacyMarker)selectedDiplomacyMarker.setStyle({color:"#fff",fillColor:"#1d416c",radius:8});selectedDiplomacyMarker=null;document.querySelectorAll(".map-country-btn").forEach(b=>b.classList.remove("active"));diplomacyMap.setView(VIETNAM_CENTER,5);});
+ list.prepend(reset);setTimeout(()=>diplomacyMap.invalidateSize(),250);
 }
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initDiplomacyMap);
-} else {
-  initDiplomacyMap();
-}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initDiplomacyMap);else initDiplomacyMap();
 </script>
 
 </body>
