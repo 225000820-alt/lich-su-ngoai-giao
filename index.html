@@ -867,23 +867,41 @@ const bam=()=>{const m=location.hash.match(/^#nuoc-(\w\w)$/);if(m&&by[m[1]]&&m[1
       }
     });
 
-  document.getElementById("login-button")
-    .addEventListener("click", async function () {
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
+document.getElementById("login-button")
+  .addEventListener("click", async function () {
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    const button = this;
 
-      const { error } =
-        await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
+    if (!email || !password) {
+      showMessage("Vui lòng nhập email và mật khẩu.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "ĐANG ĐĂNG NHẬP...";
+
+    try {
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
 
       if (error) {
-        showMessage(error.message);
+        showMessage("Đăng nhập thất bại: " + error.message);
       } else {
+        showMessage("Đăng nhập thành công. Đang kiểm tra quyền...");
         await checkAccess();
       }
-    });
+    } catch (error) {
+      console.error("Lỗi đăng nhập:", error);
+      showMessage("Lỗi kết nối: " + error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = "ĐĂNG NHẬP";
+    }
+  });
+```
 
   document.getElementById("request-button")
     .addEventListener("click", async function () {
