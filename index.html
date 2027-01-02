@@ -660,4 +660,281 @@ const bam=()=>{const m=location.hash.match(/^#nuoc-(\w\w)$/);if(m&&by[m[1]]&&m[1
 }
 
 </script>
+  
+<style>
+#access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow-y: auto;
+  background: #071629;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+#access-gate .gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: #102641;
+  border: 1px solid #c9a34a;
+  border-radius: 16px;
+  padding: 25px;
+  box-sizing: border-box;
+}
+#access-gate h2 {
+  color: #e8c66d;
+  text-align: center;
+}
+#access-gate input,
+#access-gate textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #8293a8;
+  font-size: 15px;
+}
+#access-gate button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #d4ad55;
+  color: #071629;
+  font-weight: bold;
+  cursor: pointer;
+}
+#access-gate .secondary {
+  background: #304a68;
+  color: white;
+}
+#access-message {
+  margin-top: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+</style>
+
+<div id="access-gate">
+  <div class="gate-card">
+    <h2>SỢI CHỈ NGOẠI GIAO</h2>
+    <p style="text-align:center">
+      Việt Nam nối sợi chỉ tới năm châu
+    </p>
+
+    <div id="auth-area">
+      <h3>Đăng nhập</h3>
+      <input id="login-email" type="email"
+        placeholder="Địa chỉ email">
+      <input id="login-password" type="password"
+        placeholder="Mật khẩu">
+      <button id="login-button">ĐĂNG NHẬP</button>
+
+      <hr style="margin:22px 0;opacity:.3">
+
+      <h3>Tạo tài khoản mới</h3>
+      <input id="register-name"
+        placeholder="Họ và tên">
+      <input id="register-email" type="email"
+        placeholder="Địa chỉ email">
+      <input id="register-password" type="password"
+        placeholder="Mật khẩu (ít nhất 8 ký tự)">
+      <button id="register-button">
+        ĐĂNG KÝ TÀI KHOẢN
+      </button>
+    </div>
+
+    <div id="request-area" hidden>
+      <h3>Xin cấp quyền truy cập</h3>
+      <p>
+        Tài khoản của bạn chưa được cấp quyền.
+        Hãy gửi yêu cầu đến quản trị viên.
+      </p>
+      <input id="request-name"
+        placeholder="Họ và tên">
+      <textarea id="request-reason" rows="4"
+        placeholder="Lý do muốn truy cập website"></textarea>
+      <button id="request-button">
+        GỬI YÊU CẦU
+      </button>
+      <button class="secondary" id="logout-button">
+        ĐĂNG XUẤT
+      </button>
+    </div>
+
+    <div id="access-message" role="status"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ADMIN_EMAIL = "225000820@daihocthudo.edu.vn";
+  const gate = document.getElementById("access-gate");
+  const authArea = document.getElementById("auth-area");
+  const requestArea = document.getElementById("request-area");
+  const message = document.getElementById("access-message");
+
+  function showMessage(text) {
+    message.textContent = text;
+  }
+
+  function showLogin() {
+    authArea.hidden = false;
+    requestArea.hidden = true;
+  }
+
+  function showRequest() {
+    authArea.hidden = true;
+    requestArea.hidden = false;
+  }
+
+  async function checkAccess() {
+    const { data: { user }, error } =
+      await supabaseClient.auth.getUser();
+
+    if (error || !user) {
+      showLogin();
+      gate.style.display = "flex";
+      return;
+    }
+
+    if ((user.email || "").toLowerCase() === ADMIN_EMAIL) {
+      gate.style.display = "none";
+      return;
+    }
+
+    const { data, error: requestError } =
+      await supabaseClient
+        .from("access_requests")
+        .select("status")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (requestError) {
+      showMessage("Không kiểm tra được yêu cầu. Vui lòng thử lại.");
+      showRequest();
+      return;
+    }
+
+    if (!data) {
+      showRequest();
+      showMessage("Bạn hãy gửi yêu cầu cấp quyền truy cập.");
+      return;
+    }
+
+    if (data.status === "approved") {
+      gate.style.display = "none";
+    } else if (data.status === "pending") {
+      showRequest();
+      showMessage("Yêu cầu đang chờ quản trị viên xét duyệt.");
+    } else {
+      showRequest();
+      showMessage("Yêu cầu chưa được chấp thuận. Vui lòng liên hệ quản trị viên.");
+    }
+  }
+
+  document.getElementById("register-button")
+    .addEventListener("click", async function () {
+      const name = document.getElementById("register-name").value.trim();
+      const email = document.getElementById("register-email").value.trim();
+      const password = document.getElementById("register-password").value;
+
+      if (!name || !email || password.length < 8) {
+        showMessage("Vui lòng nhập đầy đủ thông tin. Mật khẩu cần ít nhất 8 ký tự.");
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name },
+          emailRedirectTo: window.location.origin +
+            window.location.pathname
+        }
+      });
+
+      if (error) {
+        showMessage(error.message);
+      } else {
+        showMessage("Đăng ký đã được gửi. Hãy kiểm tra email để xác nhận, sau đó đăng nhập.");
+      }
+    });
+
+  document.getElementById("login-button")
+    .addEventListener("click", async function () {
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      const { error } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) {
+        showMessage(error.message);
+      } else {
+        await checkAccess();
+      }
+    });
+
+  document.getElementById("request-button")
+    .addEventListener("click", async function () {
+      const name = document.getElementById("request-name").value.trim();
+      const reason = document.getElementById("request-reason").value.trim();
+
+      const { data: { user } } =
+        await supabaseClient.auth.getUser();
+
+      if (!user) {
+        showLogin();
+        showMessage("Vui lòng đăng nhập lại.");
+        return;
+      }
+
+      if (!name || !reason) {
+        showMessage("Vui lòng nhập họ tên và lý do truy cập.");
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from("access_requests")
+        .insert({
+          user_id: user.id,
+          full_name: name,
+          reason: reason,
+          status: "pending"
+        });
+
+      if (error) {
+        showMessage("Chưa gửi được yêu cầu: " + error.message);
+      } else {
+        showMessage("Đã gửi yêu cầu. Vui lòng chờ quản trị viên duyệt.");
+      }
+    });
+
+  document.getElementById("logout-button")
+    .addEventListener("click", async function () {
+      await supabaseClient.auth.signOut();
+      showLogin();
+      showMessage("Bạn đã đăng xuất.");
+    });
+
+  checkAccess();
+
+  supabaseClient.auth.onAuthStateChange(function (event) {
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+      checkAccess();
+    }
+  });
+})();
+</script>
+
 </body></html>
